@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+broadcast chan press;
+clock x;
+
+</declaration>
+	<template>
+		<name x="5" y="5">Light</name>
+		<declaration>// Place local declarations here.
+</declaration>
+		<location id="id0" x="0" y="0">
+			<name x="-10" y="-34">off</name>
+		</location>
+		<location id="id1" x="178" y="0">
+			<name x="168" y="-34">dimmed</name>
+		</location>
+		<location id="id2" x="340" y="0">
+			<name x="330" y="-34">bright</name>
+		</location>
+		<init ref="id0"/>
+		<transition id="id3">
+			<source ref="id1"/>
+			<target ref="id0"/>
+			<label kind="guard" x="102" y="34">x &gt; 3</label>
+			<label kind="synchronisation" x="35" y="34">press?</label>
+			<nail x="161" y="51"/>
+			<nail x="17" y="51"/>
+		</transition>
+		<transition id="id4">
+			<source ref="id2"/>
+			<target ref="id0"/>
+			<label kind="synchronisation" x="69" y="-93">press?</label>
+			<nail x="297" y="-76"/>
+			<nail x="51" y="-76"/>
+		</transition>
+		<transition id="id5">
+			<source ref="id1"/>
+			<target ref="id2"/>
+			<label kind="guard" x="255" y="-17">x &lt;= 3</label>
+			<label kind="synchronisation" x="196" y="-17">press?</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id0"/>
+			<target ref="id1"/>
+			<label kind="synchronisation" x="18" y="-17">press?</label>
+			<label kind="assignment" x="18" y="0">x := 0</label>
+		</transition>
+	</template>
+	<template>
+		<name>User</name>
+		<location id="id7" x="-324" y="-80">
+			<name x="-334" y="-114">idle</name>
+		</location>
+		<init ref="id7"/>
+		<transition id="id8">
+			<source ref="id7"/>
+			<target ref="id7"/>
+			<label kind="synchronisation" x="-238" y="-85">press!</label>
+			<nail x="-248" y="-21"/>
+			<nail x="-248" y="-114"/>
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+light1 = Light();
+light2 = Light();
+user = User();
+// List one or more processes to be composed into a system.
+system user, light1, light2;
+</system>
+	<queries>
+		<query>
+			<formula>A[] not deadlock</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-05-13 12:42:58 +0200">
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; light.dimmed</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-05-13 12:40:34 +0200">
+			</result>
+		</query>
+		<query>
+			<formula>E[] light.bright</formula>
+			<comment/>
+			<result outcome="failure" type="quality" timestamp="2025-05-13 12:41:46 +0200">
+			</result>
+		</query>
+	</queries>
+</nta>
