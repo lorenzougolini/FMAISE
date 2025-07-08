@@ -3,11 +3,6 @@
 /*
 
 */
-A[] not deadlock
-
-/*
-
-*/
 E<> light.dimmed
 
 /*

@@ -63,30 +63,26 @@ clock x;
 		</transition>
 	</template>
 	<system>// Place template instantiations here.
-light1 = Light();
-light2 = Light();
+light = Light();
 user = User();
 // List one or more processes to be composed into a system.
-system user, light1, light2;
+system user, light;
 </system>
 	<queries>
 		<query>
 			<formula>A[] not deadlock</formula>
 			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-05-13 12:42:58 +0200">
-			</result>
+			<result/>
 		</query>
 		<query>
 			<formula>E&lt;&gt; light.dimmed</formula>
 			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-05-13 12:40:34 +0200">
-			</result>
+			<result/>
 		</query>
 		<query>
 			<formula>E[] light.bright</formula>
 			<comment/>
-			<result outcome="failure" type="quality" timestamp="2025-05-13 12:41:46 +0200">
-			</result>
+			<result/>
 		</query>
 	</queries>
 </nta>
