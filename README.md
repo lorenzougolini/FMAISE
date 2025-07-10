@@ -26,7 +26,14 @@ docker build -t uppaal-image .
 ```bash
 docker run -it -p 2350:2350 uppaal-container uppaal-image
 ```
-   Optionally add the ```--rm``` option or a ```--name``` argument
+   Optionally add the ```--rm``` option or a ```--name``` argument. 
+   If you get the following error:
+      Unable to find image 'uppaal-container:latest' locally
+      docker: Error response from daemon: pull access denied for uppaal-container, repository does not exist or may require 'docker login'
+   Try running
+   ```bash
+   docker run -it -p 2350:2350 --name uppaal-container uppaal-image
+   ```
 
 ### Dependencies
 All required dependecies are already present in the Docker image
