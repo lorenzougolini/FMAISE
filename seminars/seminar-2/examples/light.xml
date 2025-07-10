@@ -2,7 +2,7 @@
 <!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
 <nta>
 	<declaration>// Place global declarations here.
-broadcast chan press;
+chan press;
 clock x;
 
 </declaration>
@@ -72,17 +72,14 @@ system user, light;
 		<query>
 			<formula>A[] not deadlock</formula>
 			<comment/>
-			<result/>
 		</query>
 		<query>
 			<formula>E&lt;&gt; light.dimmed</formula>
 			<comment/>
-			<result/>
 		</query>
 		<query>
 			<formula>E[] light.bright</formula>
 			<comment/>
-			<result/>
 		</query>
 	</queries>
 </nta>
