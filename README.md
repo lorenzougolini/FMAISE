@@ -30,6 +30,7 @@ docker run -it -p 2350:2350 uppaal-container uppaal-image
 
 ### Dependencies
 All required dependecies are already present in the Docker image
+
 - UPPAAL 5.0.0
 - bash, unzip
 - java sdk 17.0 
@@ -92,6 +93,7 @@ Once the remote server is running, you can open the UPPAAL program on your host.
 ## Who do I talk to? ##
 
 Group participants:
+
 * Riccardo Capobianco 
 * Antonio Cordeiro
 * Abdelkareem Abdallah Abdelkareem Jebreel
