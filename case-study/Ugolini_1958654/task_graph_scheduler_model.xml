@@ -28,6 +28,7 @@ broadcast chan end;
 bool ready[N] = {true, true, true};
 bool assigning[N] = {false, false, false};
 bool blocking = true;
+bool recovering = false;
 
 // energy computation
 hybrid clock energy[N];
@@ -204,7 +205,7 @@ assigning[p]:=false</label>
 			<source ref="id3"/>
 			<target ref="id2"/>
 			<label kind="select" x="-153" y="-178">select_p : id_p</label>
-			<label kind="guard" x="-153" y="-161">ready[select_p] &amp;&amp;
+			<label kind="guard" x="-153" y="-161">ready[select_p] &amp;&amp; !recovering &amp;&amp;
 check_tasks_constraints()</label>
 			<label kind="assignment" x="-153" y="-127">assigning[select_p]:=true,
 p:=select_p</label>
@@ -242,13 +243,15 @@ energy[id]'==ACTIVE_ENERGY</label>
 		<transition id="id22">
 			<source ref="id19"/>
 			<target ref="id16"/>
-			<label kind="assignment" x="-42" y="136">ready[id]:=true,
+			<label kind="assignment" x="-51" y="136">ready[id]:=true,
+recovering:=false,
 x[id]:=0</label>
 		</transition>
 		<transition id="id23">
 			<source ref="id21"/>
 			<target ref="id19"/>
 			<label kind="synchronisation" x="127" y="170">failed[id]!</label>
+			<label kind="assignment" x="127" y="187">recovering:=true</label>
 			<label kind="probability" x="170" y="153">p</label>
 		</transition>
 		<transition id="id24">
@@ -263,6 +266,7 @@ x[id]:=0</label>
 			<source ref="id20"/>
 			<target ref="id19"/>
 			<label kind="synchronisation" x="-229" y="170">failed[id]!</label>
+			<label kind="assignment" x="-229" y="187">recovering:=true</label>
 			<label kind="probability" x="-195" y="153">p</label>
 		</transition>
 		<transition id="id26">
@@ -332,21 +336,21 @@ tracker = Tracker();
 // id, k_add, k_mult, IDLE_ENERGY, ACTIVE_ENERGY, p
 p1=P(0, 2, 3, 10, 90, 0);
 p2=P(1, 5, 7, 20, 30, 0);
-p3=P(2, 3, 5, 20, 30, 50);
+p3=P(2, 3, 5, 20, 30, 25);
 
 system scheduler, p1, p2, p3, tracker;</system>
 	<queries>
 		<query>
 			<formula>E&lt;&gt; scheduler.END</formula>
 			<comment/>
-			<result outcome="maybe_true" type="quality" timestamp="2025-08-09 15:33:31 +0200">
+			<result outcome="maybe_true" type="quality" timestamp="2025-08-09 16:09:34 +0200">
 			</result>
 		</query>
 		<query>
 			<formula>A&lt;&gt; scheduler.END</formula>
 			<comment/>
 			<option key="--diagnostic" value="1"/>
-			<result outcome="maybe_false" type="quality" timestamp="2025-08-09 15:03:41 +0200">
+			<result outcome="maybe_false" type="quality" timestamp="2025-08-09 16:09:37 +0200">
 				<option key="--diagnostic" value="1"/>
 			</result>
 		</query>
