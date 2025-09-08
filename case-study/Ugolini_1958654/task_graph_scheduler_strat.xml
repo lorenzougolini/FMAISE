@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// processors
+const int N = 2;
+typedef int[0,N-1] id_p;
+
+// tasks
+const int t_N = 6;
+int tasks[t_N] = {0, 0, 0, 0, 0, 0};
+int t_c = N+1; // task completed
+
+// const int k_add[N] = {2, 5, 3};
+// const int k_mult[N] = {3, 7, 5};
+// const double p[N] = {0.0, 0.0, 0.5};
+
+// clocks
+clock steps;
+clock x[N];
+
+// channels &amp; variables
+broadcast chan add[N], mult[N];
+broadcast chan assign_p[N];
+broadcast chan done[N];
+broadcast chan failed[N];
+broadcast chan end;
+
+bool ready[N] = {true, true};
+bool assigning[N] = {false, false};
+bool blocking = true;
+bool recovering = false;
+
+// energy computation
+hybrid clock energy[N];
+hybrid clock tot_energy;
+
+// const int IDLE_ENERGY[N] = {10, 20, 20};
+// const int ACTIVE_ENERGY[N] = {90, 30, 30};
+
+// functions
+bool tasks_available(){
+    for (t : int[0,5]){
+        if (tasks[t]==0){
+            return true;
+        }
+    }
+    return false;
+}
+
+bool check_tasks_constraints(){
+    return (tasks[0]==0 ||
+            tasks[1]==0 ||
+            (tasks[2]==0 &amp;&amp; tasks[0]==t_c) ||
+            (tasks[3]==0 &amp;&amp; tasks[0]==t_c &amp;&amp; tasks[1]==t_c) ||
+            (tasks[4]==0 &amp;&amp; tasks[2]==t_c) ||
+            (tasks[5]==0 &amp;&amp; tasks[3]==t_c &amp;&amp; tasks[4]==t_c));
+}
+
+bool ready_proc(){
+    for (p : id_p) {
+        if (ready[p]) { return true; }
+    }
+    return false;
+}
+</declaration>
+	<template>
+		<name x="9" y="9">Scheduler</name>
+		<declaration>id_p p;
+
+void clear_tasks(int p){
+    for (t : int[0,t_N-1]){
+        if (tasks[t]==p+1){
+            tasks[t]=t_c;
+        }
+    }
+}
+
+void handle_fail(int p){
+    for (t : int[0,t_N-1]){
+        if (tasks[t]==p+1){
+            tasks[t]=0;
+        }
+    }
+}</declaration>
+		<location id="id0" x="-17" y="204">
+			<name x="-25" y="221">END</name>
+			<label kind="invariant" x="-51" y="238">tot_energy'==0</label>
+		</location>
+		<location id="id1" x="289" y="-8">
+			<name x="280" y="-59">Working</name>
+			<label kind="invariant" x="280" y="-42">tot_energy'==0</label>
+		</location>
+		<location id="id2" x="-170" y="-204">
+			<name x="-195" y="-238">Assign</name>
+			<committed/>
+		</location>
+		<location id="id3" x="-17" y="-8">
+			<name x="-34" y="9">Idle</name>
+			<label kind="exponentialrate" x="-25" y="26">1</label>
+		</location>
+		<init ref="id3"/>
+		<transition id="id4">
+			<source ref="id1"/>
+			<target ref="id3"/>
+			<label kind="select" x="170" y="170">select_p : id_p</label>
+			<label kind="synchronisation" x="170" y="187">failed[select_p]?</label>
+			<label kind="assignment" x="170" y="204">handle_fail(select_p),
+blocking:=true</label>
+			<nail x="280" y="170"/>
+			<nail x="178" y="170"/>
+		</transition>
+		<transition id="id5">
+			<source ref="id3"/>
+			<target ref="id0"/>
+			<label kind="guard" x="-68" y="110">tasks[5]==t_c</label>
+			<label kind="synchronisation" x="-25" y="127">end!</label>
+		</transition>
+		<transition id="id6">
+			<source ref="id1"/>
+			<target ref="id3"/>
+			<label kind="select" x="127" y="51">select_p : id_p</label>
+			<label kind="synchronisation" x="127" y="68">done[select_p]?</label>
+			<label kind="assignment" x="127" y="85">clear_tasks(select_p),
+blocking:=true</label>
+			<nail x="280" y="51"/>
+			<nail x="170" y="51"/>
+		</transition>
+		<transition id="id7" controllable="false">
+			<source ref="id3"/>
+			<target ref="id1"/>
+			<label kind="assignment" x="17" y="-25">blocking:=false</label>
+		</transition>
+		<transition id="id8" controllable="false">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-714" y="196">tasks[5]==0 &amp;&amp;
+tasks[3]==t_c &amp;&amp;
+tasks[4]==t_c</label>
+			<label kind="synchronisation" x="-714" y="255">add[p]!</label>
+			<label kind="assignment" x="-714" y="272">tasks[5]:=p+1, 
+assigning[p]:=false</label>
+			<nail x="-688" y="196"/>
+			<nail x="-561" y="374"/>
+		</transition>
+		<transition id="id9" controllable="false">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-578" y="204">tasks[4]==0 &amp;&amp;
+tasks[2]==t_c</label>
+			<label kind="synchronisation" x="-578" y="238">mult[p]!</label>
+			<label kind="assignment" x="-578" y="255">tasks[4]:=p+1,
+assigning[p]:=false</label>
+			<nail x="-603" y="153"/>
+			<nail x="-493" y="306"/>
+		</transition>
+		<transition id="id10" controllable="false">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-510" y="85">tasks[3]==0 &amp;&amp; 
+tasks[0]==t_c &amp;&amp; 
+tasks[1]==t_c</label>
+			<label kind="synchronisation" x="-510" y="145">add[p]!</label>
+			<label kind="assignment" x="-510" y="162">tasks[3]:=p+1,
+assigning[p]:=false</label>
+			<nail x="-493" y="85"/>
+			<nail x="-391" y="221"/>
+		</transition>
+		<transition id="id11" controllable="false">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-382" y="51">tasks[2]==0 &amp;&amp;
+tasks[0]==t_c</label>
+			<label kind="synchronisation" x="-382" y="85">mult[p]!</label>
+			<label kind="assignment" x="-382" y="102">tasks[2]:=p+1,
+assigning[p]:=false</label>
+			<nail x="-391" y="26"/>
+			<nail x="-297" y="145"/>
+		</transition>
+		<transition id="id12" controllable="false">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-323" y="-34">tasks[1]==0</label>
+			<label kind="synchronisation" x="-323" y="-17">mult[p]!</label>
+			<label kind="assignment" x="-323" y="0">tasks[1]:=p+1,
+assigning[p]:=false</label>
+			<nail x="-306" y="-51"/>
+			<nail x="-204" y="85"/>
+		</transition>
+		<transition id="id13" controllable="false">
+			<source ref="id2"/>
+			<target ref="id3"/>
+			<label kind="guard" x="-204" y="-85">tasks[0]==0</label>
+			<label kind="synchronisation" x="-204" y="-68">add[p]!</label>
+			<label kind="assignment" x="-204" y="-51">tasks[0]:=p+1,
+assigning[p]:=false</label>
+			<nail x="-221" y="-119"/>
+			<nail x="-119" y="17"/>
+		</transition>
+		<transition id="id14" controllable="false">
+			<source ref="id3"/>
+			<target ref="id2"/>
+			<label kind="select" x="-153" y="-178">select_p : id_p</label>
+			<label kind="assignment" x="-153" y="-161">assigning[select_p]:=true,
+p:=select_p</label>
+		</transition>
+	</template>
+	<template>
+		<name>P</name>
+		<parameter>const id_p id, const int k_add, const int k_mult, const int IDLE_ENERGY, const int ACTIVE_ENERGY, int p, int k_faults</parameter>
+		<declaration>void update_faults(){
+    k_faults--;
+    if (k_faults == 0){
+        p = 0;
+    }
+}</declaration>
+		<location id="id15" x="0" y="-229">
+			<name x="-8" y="-263">END</name>
+			<label kind="invariant" x="26" y="-238">energy[id]'==0</label>
+		</location>
+		<location id="id16" x="0" y="0">
+			<name x="-17" y="-34">Idle</name>
+			<label kind="invariant" x="-102" y="17">energy[id]'==IDLE_ENERGY</label>
+			<label kind="exponentialrate" x="-8" y="34">1</label>
+		</location>
+		<location id="id17" x="-408" y="0">
+			<name x="-433" y="-34">Add</name>
+			<label kind="invariant" x="-578" y="-8">x[id]&lt;=k_add+1 &amp;&amp;
+energy[id]'==ACTIVE_ENERGY</label>
+		</location>
+		<location id="id18" x="400" y="0">
+			<name x="408" y="-34">Mult</name>
+			<label kind="invariant" x="416" y="-8">x[id]&lt;=k_mult+1 &amp;&amp;
+energy[id]'==ACTIVE_ENERGY</label>
+		</location>
+		<location id="id19" x="0" y="212">
+			<name x="-25" y="220">Failed</name>
+			<label kind="exponentialrate" x="-10" y="246">1</label>
+		</location>
+		<branchpoint id="id20" x="-357" y="153"/>
+		<branchpoint id="id21" x="357" y="145"/>
+		<init ref="id16"/>
+		<transition id="id22" controllable="false">
+			<source ref="id19"/>
+			<target ref="id16"/>
+			<label kind="assignment" x="-51" y="136">ready[id]:=true,
+recovering:=false,
+x[id]:=0</label>
+		</transition>
+		<transition id="id23">
+			<source ref="id21"/>
+			<target ref="id19"/>
+			<label kind="synchronisation" x="127" y="170">failed[id]!</label>
+			<label kind="assignment" x="127" y="187">recovering:=true,
+update_faults()</label>
+			<label kind="probability" x="170" y="153">p</label>
+		</transition>
+		<transition id="id24">
+			<source ref="id21"/>
+			<target ref="id16"/>
+			<label kind="synchronisation" x="212" y="76">done[id]!</label>
+			<label kind="assignment" x="68" y="93">ready[id]:=true, x[id]:=0</label>
+			<label kind="probability" x="246" y="110">100-p</label>
+			<nail x="51" y="77"/>
+		</transition>
+		<transition id="id25">
+			<source ref="id20"/>
+			<target ref="id19"/>
+			<label kind="synchronisation" x="-272" y="170">failed[id]!</label>
+			<label kind="assignment" x="-272" y="187">recovering:=true,
+update_faults()</label>
+			<label kind="comments" x="-161" y="170">failed</label>
+			<label kind="probability" x="-238" y="153">p</label>
+		</transition>
+		<transition id="id26">
+			<source ref="id20"/>
+			<target ref="id16"/>
+			<label kind="synchronisation" x="-246" y="77">done[id]!</label>
+			<label kind="assignment" x="-246" y="94">ready[id]:=true, x[id]:=0</label>
+			<label kind="comments" x="-144" y="76">succesful</label>
+			<label kind="probability" x="-246" y="111">100-p</label>
+			<nail x="-59" y="77"/>
+		</transition>
+		<transition id="id27" controllable="false">
+			<source ref="id17"/>
+			<target ref="id20"/>
+			<label kind="guard" x="-476" y="94">x[id]&gt;=k_add-1 &amp;&amp;
+!blocking</label>
+		</transition>
+		<transition id="id28" controllable="false">
+			<source ref="id16"/>
+			<target ref="id15"/>
+			<label kind="synchronisation" x="-17" y="-178">end?</label>
+		</transition>
+		<transition id="id29" controllable="false">
+			<source ref="id18"/>
+			<target ref="id21"/>
+			<label kind="guard" x="349" y="85">x[id]&gt;=k_mult-1 &amp;&amp;
+!blocking</label>
+		</transition>
+		<transition id="id30" controllable="false">
+			<source ref="id16"/>
+			<target ref="id18"/>
+			<label kind="synchronisation" x="77" y="-127">mult[id]?</label>
+			<label kind="assignment" x="77" y="-110">ready[id]:=false, x[id]:=0</label>
+			<nail x="60" y="-85"/>
+			<nail x="349" y="-85"/>
+		</transition>
+		<transition id="id31" controllable="false">
+			<source ref="id16"/>
+			<target ref="id17"/>
+			<label kind="synchronisation" x="-323" y="-127">add[id]?</label>
+			<label kind="assignment" x="-348" y="-110">ready[id]:=false, x[id]:=0</label>
+			<nail x="-59" y="-85"/>
+			<nail x="-348" y="-85"/>
+		</transition>
+	</template>
+	<template>
+		<name>Tracker</name>
+		<declaration>hybrid clock min_time = 100;
+hybrid clock max_time = 0;</declaration>
+		<location id="id32" x="0" y="0">
+			<label kind="invariant" x="-153" y="-25">min_time'==0 &amp;&amp;
+max_time'==0</label>
+		</location>
+		<init ref="id32"/>
+		<transition id="id33" controllable="false">
+			<source ref="id32"/>
+			<target ref="id32"/>
+			<label kind="synchronisation" x="76" y="-34">end?</label>
+			<label kind="assignment" x="76" y="-17">min_time:=steps,
+max_time:=steps</label>
+			<nail x="68" y="-51"/>
+			<nail x="68" y="51"/>
+		</transition>
+	</template>
+	<system>scheduler = Scheduler();
+tracker = Tracker();
+
+// id, k_add, k_mult, IDLE_ENERGY, ACTIVE_ENERGY, p, k_faults
+p1=P(0, 2, 3, 10, 90, 50, 3);
+p2=P(1, 5, 7, 20, 30, 50, 3);
+// p3=P(2, 3, 5, 20, 30, 25);
+
+system scheduler, p1, p2, tracker;</system>
+	<queries>
+		<query>
+			<formula>E&lt;&gt; scheduler.END</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-08-12 15:12:22 +0200">
+			</result>
+		</query>
+		<query>
+			<formula>A&lt;&gt; scheduler.END</formula>
+			<comment/>
+			<option key="--diagnostic" value="1"/>
+		</query>
+		<query>
+			<formula>A&lt;&gt; (scheduler.Working imply (forall (i : id_p) !ready[i]))</formula>
+			<comment/>
+			<option key="--diagnostic" value="1"/>
+			<result outcome="success" type="quality" timestamp="2025-08-11 16:59:38 +0200">
+				<option key="--diagnostic" value="1"/>
+			</result>
+		</query>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
+		<query>
+			<formula>Pr[&lt;=50](&lt;&gt; scheduler.END)</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>E[&lt;=50; 10](min: tracker.min_time)</formula>
+			<comment/>
+			<option key="--diagnostic" value="1"/>
+		</query>
+		<query>
+			<formula>E[&lt;=50; 10] (max: tracker.max_time)</formula>
+			<comment/>
+			<option key="--diagnostic" value="-1"/>
+		</query>
+		<query>
+			<formula>simulate [&lt;=50; 10] { sum(i:id_p) energy[i] }</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>simulate [&lt;=50; 10] { (sum(i:id_p) energy[i])/1000 }</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>E[&lt;=100; 10](max: (sum(i:id_p) energy[i])/1000)</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
+		<query>
+			<formula>Pr[&lt;=30] (&lt;&gt;p1.Failed)</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>Pr[&lt;=30] (&lt;&gt;p2.Failed)</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>Pr[&lt;=30] (&lt;&gt;p3.Failed)</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30; 10] { 
+  p1.Failed+p2.Failed*2+p3.Failed*3
+}</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30] { 
+  p1.location+6*2, p2.location+6*1, p3.location+6*0
+}</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30; 10] { 
+  tasks[0]+6*5, tasks[1]+6*4, tasks[2]+6*3,
+  tasks[3]+6*2, tasks[4]+6*1, tasks[5]
+}</formula>
+			<comment/>
+			<option key="--diagnostic" value="1"/>
+		</query>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
+		<query>
+			<formula>// on another file for stratego</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>strategy scheduler = minE(steps) [&lt;=100]: &lt;&gt; scheduler.END</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>E[&lt;=100; 500] (max: tracker.max_time) under scheduler</formula>
+			<comment/>
+			<result outcome="success" type="quantity" value="13.1983 ± 0.0990736 (95% CI)" timestamp="2025-08-11 16:50:42 +0200">
+				<details>13.1983 ± 0.0990736 (95% CI)</details>
+				<plot title="Probability Density Distribution" xaxis="max: tracker.max_time" yaxis="probability density">
+					<series title="density" type="b(0.277764)" color="0x0000ff" encoding="csv">9.867320150970594,0.0072003546352425035
+10.14508424750702,0.0
+10.422848344043445,0.02160106390572751
+10.70061244057987,0.04320212781145502
+10.978376537116297,0.05760283708194003
+11.256140633652723,0.11520567416388006
+11.533904730189148,0.14400709270485007
+11.811668826725574,0.1872092205163051
+12.089432923262,0.3672180863973677
+12.367197019798425,0.27361347613921516
+12.644961116334851,0.2592127668687301
+12.922725212871278,0.3672180863973677
+13.200489309407704,0.3024148946801852
+13.478253405944129,0.28801418540970014
+13.756017502480555,0.29521454004494263
+14.033781599016981,0.2304113483277601
+14.311545695553406,0.1800088658810626
+14.589309792089832,0.1800088658810626
+14.867073888626258,0.15840780197533508
+15.144837985162685,0.04320212781145502
+15.422602081699111,0.050402482446697525
+15.700366178235535,0.02160106390572751
+15.978130274771962,0.0072003546352425035
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,0.3672180863973677
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Probability Distribution" xaxis="max: tracker.max_time" yaxis="probability">
+					<series title="probability" type="b(0.277764)" color="0x0000ff" encoding="csv">9.867320150970594,0.002
+10.14508424750702,0.0
+10.422848344043445,0.006
+10.70061244057987,0.012
+10.978376537116297,0.016
+11.256140633652723,0.032
+11.533904730189148,0.04
+11.811668826725574,0.052
+12.089432923262,0.102
+12.367197019798425,0.076
+12.644961116334851,0.072
+12.922725212871278,0.102
+13.200489309407704,0.084
+13.478253405944129,0.08
+13.756017502480555,0.082
+14.033781599016981,0.064
+14.311545695553406,0.05
+14.589309792089832,0.05
+14.867073888626258,0.044
+15.144837985162685,0.012
+15.422602081699111,0.014
+15.700366178235535,0.006
+15.978130274771962,0.002
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,0.102
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Cumulative Probability Distribution" xaxis="max: tracker.max_time" yaxis="probability">
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">9.867320150970594,0.0
+10.14508424750702,0.002
+10.422848344043445,0.002
+10.70061244057987,0.008
+10.978376537116297,0.02
+11.256140633652723,0.036
+11.533904730189148,0.068
+11.811668826725574,0.108
+12.089432923262,0.16
+12.367197019798425,0.262
+12.644961116334851,0.338
+12.922725212871278,0.41
+13.200489309407704,0.512
+13.478253405944129,0.596
+13.756017502480555,0.676
+14.033781599016981,0.758
+14.311545695553406,0.822
+14.589309792089832,0.872
+14.867073888626258,0.922
+15.144837985162685,0.966
+15.422602081699111,0.978
+15.700366178235535,0.992
+15.978130274771962,0.998
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,1.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Cumulative Probability Confidence Intervals" xaxis="max: tracker.max_time" yaxis="probability">
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">9.867320150970594,0.007350610051907787
+10.14508424750702,0.011092476898968789
+10.422848344043445,0.011092476898968789
+10.70061244057987,0.02035563259374393
+10.978376537116297,0.03647240829220974
+11.256140633652723,0.05630017620179107
+11.533904730189148,0.09372964680737077
+11.811668826725574,0.1385603684689376
+12.089432923262,0.1951280222797172
+12.367197019798425,0.3028786160691025
+12.644961116334851,0.38132686940315613
+12.922725212871278,0.4545374427332022
+13.200489309407704,0.5566305370668987
+13.478253405944129,0.6393321716507363
+13.756017502480555,0.7168755832823713
+14.033781599016981,0.7949210924842206
+14.311545695553406,0.8545411932400965
+14.589309792089832,0.9000116496324111
+14.867073888626258,0.9439488262244397
+15.144837985162685,0.9800713999537937
+15.422602081699111,0.9889677236387425
+15.700366178235535,0.9978160918916578
+15.978130274771962,0.9999493656659926
+					</series>
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">9.867320150970594,0.0
+10.14508424750702,5.0634334007415215E-5
+10.422848344043445,5.0634334007415215E-5
+10.70061244057987,0.0021839081083421838
+10.978376537116297,0.009631429586433348
+11.256140633652723,0.02147285658609329
+11.533904730189148,0.04754824663265489
+11.811668826725574,0.08218039163399792
+12.089432923262,0.1289558551042261
+12.367197019798425,0.22396194545212786
+12.644961116334851,0.2966022363653792
+12.922725212871278,0.3665330502538299
+13.200489309407704,0.46722679694181696
+13.478253405944129,0.5515258925686294
+13.756017502480555,0.6330279213981824
+14.033781599016981,0.7179970014207515
+14.311545695553406,0.7855972579914288
+14.589309792089832,0.8395036090483406
+14.867073888626258,0.8949122735699343
+15.144837985162685,0.9461196492639231
+15.422602081699111,0.9609774491551912
+15.700366178235535,0.979644367406256
+15.978130274771962,0.9889075231010312
+					</series>
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">9.867320150970594,0.0
+10.14508424750702,0.002
+10.422848344043445,0.002
+10.70061244057987,0.008
+10.978376537116297,0.02
+11.256140633652723,0.036
+11.533904730189148,0.068
+11.811668826725574,0.108
+12.089432923262,0.16
+12.367197019798425,0.262
+12.644961116334851,0.338
+12.922725212871278,0.41
+13.200489309407704,0.512
+13.478253405944129,0.596
+13.756017502480555,0.676
+14.033781599016981,0.758
+14.311545695553406,0.822
+14.589309792089832,0.872
+14.867073888626258,0.922
+15.144837985162685,0.966
+15.422602081699111,0.978
+15.700366178235535,0.992
+15.978130274771962,0.998
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,1.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Frequency Histogram" xaxis="max: tracker.max_time" yaxis="count">
+					<series title="count" type="b(0.277764)" color="0x0000ff" encoding="csv">9.867320150970594,1.0
+10.14508424750702,0.0
+10.422848344043445,3.0
+10.70061244057987,6.0
+10.978376537116297,8.0
+11.256140633652723,16.0
+11.533904730189148,20.0
+11.811668826725574,26.0
+12.089432923262,51.0
+12.367197019798425,38.0
+12.644961116334851,36.0
+12.922725212871278,51.0
+13.200489309407704,42.0
+13.478253405944129,40.0
+13.756017502480555,41.0
+14.033781599016981,32.0
+14.311545695553406,25.0
+14.589309792089832,25.0
+14.867073888626258,22.0
+15.144837985162685,6.0
+15.422602081699111,7.0
+15.700366178235535,3.0
+15.978130274771962,1.0
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,51.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+			</result>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30] { 
+  p1.location+6*1, p2.location+6*0
+}</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-08-11 16:50:42 +0200">
+				<plot title="Simulations (1)" xaxis="time" yaxis="value">
+					<series title="p1.location + 6 * 1" type="l" color="0xff0000" encoding="csv">0.0,7.0
+0.0,9.0
+2.794092896394432,9.0
+2.794092896394432,7.0
+4.011503217741847,7.0
+4.011503217741847,9.0
+7.011091306339949,9.0
+7.011091306339949,7.0
+7.011091306339949,9.0
+9.430317919701338,9.0
+9.430317919701338,7.0
+14.092618710361421,7.0
+14.092618710361421,6.0
+30.0,6.0
+					</series>
+					<series title="p2.location + 6 * 0" type="l" color="0x00ffff" encoding="csv">0.0,1.0
+0.0,2.0
+4.011503217741847,2.0
+4.011503217741847,1.0
+4.011503217741847,2.0
+8.980975723825395,2.0
+8.980975723825395,1.0
+9.430317919701338,1.0
+9.430317919701338,2.0
+14.092618710361421,2.0
+14.092618710361421,0.0
+30.0,0.0
+					</series>
+					<comment/>
+				</plot>
+			</result>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30] { 
+  tasks[0]+6*5, tasks[1]+6*4, tasks[2]+6*3,
+  tasks[3]+6*2, tasks[4]+6*1, tasks[5]
+}</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-08-11 16:50:42 +0200">
+				<plot title="Simulations (1)" xaxis="time" yaxis="value">
+					<series title="tasks[0] + 6 * 5" type="l" color="0xff0000" encoding="csv">0.0,30.0
+0.0,31.0
+2.463982612360269,31.0
+2.463982612360269,33.0
+30.0,33.0
+					</series>
+					<series title="tasks[1] + 6 * 4" type="l" color="0xffff00" encoding="csv">0.0,24.0
+0.0,26.0
+6.264453970830228,26.0
+6.264453970830228,27.0
+30.0,27.0
+					</series>
+					<series title="tasks[2] + 6 * 3" type="l" color="0x00ff00" encoding="csv">0.0,18.0
+2.463982612360269,18.0
+2.463982612360269,19.0
+6.24882410792634,19.0
+6.24882410792634,21.0
+30.0,21.0
+					</series>
+					<series title="tasks[3] + 6 * 2" type="l" color="0x00ffff" encoding="csv">0.0,12.0
+6.264453970830228,12.0
+6.264453970830228,14.0
+11.919425867966648,14.0
+11.919425867966648,15.0
+30.0,15.0
+					</series>
+					<series title="tasks[4] + 6 * 1" type="l" color="0x0000ff" encoding="csv">0.0,6.0
+6.24882410792634,6.0
+6.24882410792634,7.0
+8.736125395167619,7.0
+8.736125395167619,9.0
+30.0,9.0
+					</series>
+					<series title="tasks[5]" type="l" color="0xff00ff" encoding="csv">0.0,0.0
+11.919425867966648,0.0
+11.919425867966648,2.0
+17.336769462100502,2.0
+17.336769462100502,3.0
+30.0,3.0
+					</series>
+					<comment/>
+				</plot>
+			</result>
+		</query>
+	</queries>
+</nta>

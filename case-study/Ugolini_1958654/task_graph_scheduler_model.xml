@@ -84,8 +84,7 @@ void handle_fail(int p){
 }</declaration>
 		<location id="id0" x="-17" y="204">
 			<name x="-25" y="221">END</name>
-			<label kind="invariant" x="-51" y="238">tot_energy'==0 &amp;&amp;
-steps'==0</label>
+			<label kind="invariant" x="-51" y="238">tot_energy'==0</label>
 		</location>
 		<location id="id1" x="289" y="-8">
 			<name x="280" y="-59">Working</name>
@@ -343,14 +342,14 @@ system scheduler, p1, p2, p3, tracker;</system>
 		<query>
 			<formula>E&lt;&gt; scheduler.END</formula>
 			<comment/>
-			<result outcome="maybe_true" type="quality" timestamp="2025-08-09 16:09:34 +0200">
+			<result outcome="success" type="quality" timestamp="2025-08-12 14:53:16 +0200">
 			</result>
 		</query>
 		<query>
 			<formula>A&lt;&gt; scheduler.END</formula>
 			<comment/>
 			<option key="--diagnostic" value="1"/>
-			<result outcome="maybe_false" type="quality" timestamp="2025-08-09 16:09:37 +0200">
+			<result outcome="failure" type="quality" timestamp="2025-08-12 14:53:17 +0200">
 				<option key="--diagnostic" value="1"/>
 			</result>
 		</query>
@@ -358,7 +357,7 @@ system scheduler, p1, p2, p3, tracker;</system>
 			<formula>A&lt;&gt; (scheduler.Working imply (forall (i : id_p) !ready[i]))</formula>
 			<comment/>
 			<option key="--diagnostic" value="1"/>
-			<result outcome="success" type="quality" timestamp="2025-08-09 15:35:08 +0200">
+			<result outcome="success" type="quality" timestamp="2025-08-12 14:53:17 +0200">
 				<option key="--diagnostic" value="1"/>
 			</result>
 		</query>
@@ -369,180 +368,180 @@ system scheduler, p1, p2, p3, tracker;</system>
 		<query>
 			<formula>Pr[&lt;=50](&lt;&gt; scheduler.END)</formula>
 			<comment/>
-			<result outcome="success" type="interval" value="≥ 0.950056 (95% CI)" timestamp="2025-08-09 15:41:37 +0200">
+			<result outcome="success" type="interval" value="≥ 0.950056 (95% CI)" timestamp="2025-08-12 14:53:17 +0200">
 				<details>≥ 0.950056 (95% CI)</details>
 				<plot title="Probability Density Distribution" xaxis="run duration in time" yaxis="probability density">
-					<series title="density" type="b(2.030694)" color="0x0000ff" encoding="csv">11.434704955667257,0.047876354521521745
-13.465398879502208,0.08891322982568324
-15.49609280333716,0.09575270904304349
-17.526786727172112,0.061555312956242246
-19.55748065100706,0.08207375060832299
-21.588174574842014,0.06839479217360249
-23.618868498676967,0.027357916869440998
-25.64956242251192,0.013678958434720499
-27.68025634634687,0.0068394792173602495
+					<series title="density" type="b(1.524432)" color="0x0000ff" encoding="csv">11.83626018681036,0.12755209063361703
+13.360691840408029,0.13666295425030398
+14.885123494005697,0.10021949978355624
+16.409555147603363,0.1457738178669909
+17.933986801201034,0.036443454466747724
+19.4584184547987,0.036443454466747724
+20.98285010839637,0.018221727233373862
+22.507281761994037,0.009110863616686931
+24.031713415591703,0.04555431808343465
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,0.0957527090430435
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,0.1457738178669909
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Density Confidence Intervals" xaxis="run duration in time" yaxis="probability density">
-					<series title="upper limit" type="b(2.030694)" color="0xa0a0ff" encoding="csv">11.434704955667257,0.19011034044555922
-13.465398879502208,0.2889434084029285
-15.49609280333716,0.30466893329868333
-17.526786727172112,0.22407193574325335
-19.55748065100706,0.27303927891193064
-21.588174574842014,0.24062593250302433
-23.618868498676967,0.13617864931292403
-25.64956242251192,0.09676728911341523
-27.68025634634687,0.07497131085391912
+					<series title="upper limit" type="b(1.524432)" color="0xa0a0ff" encoding="csv">11.83626018681036,0.30466893329868333
+13.360691840408029,0.32022951112937165
+14.885123494005697,0.2569401232482781
+16.409555147603363,0.3356366278546927
+17.933986801201034,0.13617864931292403
+19.4584184547987,0.13617864931292403
+20.98285010839637,0.09676728911341523
+22.507281761994037,0.07497131085391912
+24.031713415591703,0.15466731481612306
 					</series>
-					<series title="lower limit" type="b(2.030694)" color="0x0000ff" encoding="csv">11.434704955667257,0.039989500933602505
-13.465398879502208,0.09979350815289616
-15.49609280333716,0.1105837866784895
-17.526786727172112,0.05878331705656036
-19.55748065100706,0.08919640600812592
-21.588174574842014,0.06866420769681664
-23.618868498676967,0.015342537111130598
-25.64956242251192,0.0033819003261732383
-27.68025634634687,3.515744052335976E-4
+					<series title="lower limit" type="b(1.524432)" color="0x0000ff" encoding="csv">11.83626018681036,0.1105837866784895
+13.360691840408029,0.12155120290780827
+14.885123494005697,0.07881196318794174
+16.409555147603363,0.1326823847878405
+17.933986801201034,0.015342537111130598
+19.4584184547987,0.015342537111130598
+20.98285010839637,0.0033819003261732383
+22.507281761994037,3.515744052335976E-4
+24.031713415591703,0.022931659153745478
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,0.15003193229795958
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,0.2201716469627144
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Distribution" xaxis="run duration in time" yaxis="probability">
-					<series title="probability" type="b(2.030694)" color="0x0000ff" encoding="csv">11.434704955667257,0.09722222222222222
-13.465398879502208,0.18055555555555555
-15.49609280333716,0.19444444444444445
-17.526786727172112,0.125
-19.55748065100706,0.16666666666666666
-21.588174574842014,0.1388888888888889
-23.618868498676967,0.05555555555555555
-25.64956242251192,0.027777777777777776
-27.68025634634687,0.013888888888888888
+					<series title="probability" type="b(1.524432)" color="0x0000ff" encoding="csv">11.83626018681036,0.19444444444444445
+13.360691840408029,0.20833333333333334
+14.885123494005697,0.1527777777777778
+16.409555147603363,0.2222222222222222
+17.933986801201034,0.05555555555555555
+19.4584184547987,0.05555555555555555
+20.98285010839637,0.027777777777777776
+22.507281761994037,0.013888888888888888
+24.031713415591703,0.06944444444444445
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,0.19444444444444445
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,0.2222222222222222
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Confidence Intervals" xaxis="run duration in time" yaxis="probability">
-					<series title="upper limit" type="b(2.030694)" color="0xa0a0ff" encoding="csv">11.434704955667257,0.19011034044555922
-13.465398879502208,0.2889434084029285
-15.49609280333716,0.30466893329868333
-17.526786727172112,0.22407193574325335
-19.55748065100706,0.27303927891193064
-21.588174574842014,0.24062593250302433
-23.618868498676967,0.13617864931292403
-25.64956242251192,0.09676728911341523
-27.68025634634687,0.07497131085391912
+					<series title="upper limit" type="b(1.524432)" color="0xa0a0ff" encoding="csv">11.83626018681036,0.30466893329868333
+13.360691840408029,0.32022951112937165
+14.885123494005697,0.2569401232482781
+16.409555147603363,0.3356366278546927
+17.933986801201034,0.13617864931292403
+19.4584184547987,0.13617864931292403
+20.98285010839637,0.09676728911341523
+22.507281761994037,0.07497131085391912
+24.031713415591703,0.15466731481612306
 					</series>
-					<series title="lower limit" type="b(2.030694)" color="0x0000ff" encoding="csv">11.434704955667257,0.039989500933602505
-13.465398879502208,0.09979350815289616
-15.49609280333716,0.1105837866784895
-17.526786727172112,0.05878331705656036
-19.55748065100706,0.08919640600812592
-21.588174574842014,0.06866420769681664
-23.618868498676967,0.015342537111130598
-25.64956242251192,0.0033819003261732383
-27.68025634634687,3.515744052335976E-4
+					<series title="lower limit" type="b(1.524432)" color="0x0000ff" encoding="csv">11.83626018681036,0.1105837866784895
+13.360691840408029,0.12155120290780827
+14.885123494005697,0.07881196318794174
+16.409555147603363,0.1326823847878405
+17.933986801201034,0.015342537111130598
+19.4584184547987,0.015342537111130598
+20.98285010839637,0.0033819003261732383
+22.507281761994037,3.515744052335976E-4
+24.031713415591703,0.022931659153745478
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,0.30466893329868333
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,0.3356366278546927
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Distribution" xaxis="run duration in time" yaxis="probability">
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">11.434704955667257,0.0
-13.465398879502208,0.09722222222222222
-15.49609280333716,0.2777777777777778
-17.526786727172112,0.4722222222222222
-19.55748065100706,0.5972222222222222
-21.588174574842014,0.7638888888888888
-23.618868498676967,0.9027777777777778
-25.64956242251192,0.9583333333333334
-27.68025634634687,0.9861111111111112
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">11.83626018681036,0.0
+13.360691840408029,0.19444444444444445
+14.885123494005697,0.4027777777777778
+16.409555147603363,0.5555555555555556
+17.933986801201034,0.7777777777777778
+19.4584184547987,0.8333333333333334
+20.98285010839637,0.8888888888888888
+22.507281761994037,0.9166666666666666
+24.031713415591703,0.9305555555555556
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Confidence Intervals" xaxis="run duration in time" yaxis="probability">
-					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">11.434704955667257,0.04994408370585468
-13.465398879502208,0.19011034044555922
-15.49609280333716,0.39590581823203597
-17.526786727172112,0.5934709234743262
-19.55748065100706,0.7112079862392012
-21.588174574842014,0.8560339363545927
-23.618868498676967,0.9600104990663975
-25.64956242251192,0.9913235026836562
-27.68025634634687,0.9996484255947664
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">11.83626018681036,0.04994408370585468
+13.360691840408029,0.30466893329868333
+14.885123494005697,0.5250201154473424
+16.409555147603363,0.6727507843650051
+17.933986801201034,0.8673176152121594
+19.4584184547987,0.910803593991874
+20.98285010839637,0.950791960729359
+22.507281761994037,0.9688024908586155
+24.031713415591703,0.9770683408462545
 					</series>
-					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">11.434704955667257,0.0
-13.465398879502208,0.039989500933602505
-15.49609280333716,0.17864288115227986
-17.526786727172112,0.35332972405667146
-19.55748065100706,0.47497988455265755
-21.588174574842014,0.6490999659870761
-23.618868498676967,0.8098896595544408
-25.64956242251192,0.8830251801740586
-27.68025634634687,0.9250286891460808
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">11.83626018681036,0.0
+13.360691840408029,0.1105837866784895
+14.885123494005697,0.2887920137607988
+16.409555147603363,0.43364644548663583
+17.933986801201034,0.6643633721453073
+19.4584184547987,0.7269607210880693
+20.98285010839637,0.7927531293332511
+22.507281761994037,0.827391415316326
+24.031713415591703,0.8453326851838769
 					</series>
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">11.434704955667257,0.0
-13.465398879502208,0.09722222222222222
-15.49609280333716,0.2777777777777778
-17.526786727172112,0.4722222222222222
-19.55748065100706,0.5972222222222222
-21.588174574842014,0.7638888888888888
-23.618868498676967,0.9027777777777778
-25.64956242251192,0.9583333333333334
-27.68025634634687,0.9861111111111112
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">11.83626018681036,0.0
+13.360691840408029,0.19444444444444445
+14.885123494005697,0.4027777777777778
+16.409555147603363,0.5555555555555556
+17.933986801201034,0.7777777777777778
+19.4584184547987,0.8333333333333334
+20.98285010839637,0.8888888888888888
+22.507281761994037,0.9166666666666666
+24.031713415591703,0.9305555555555556
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 				<plot title="Frequency Histogram" xaxis="run duration in time" yaxis="count">
-					<series title="count" type="b(2.030694)" color="0x0000ff" encoding="csv">11.434704955667257,7.0
-13.465398879502208,13.0
-15.49609280333716,14.0
-17.526786727172112,9.0
-19.55748065100706,12.0
-21.588174574842014,10.0
-23.618868498676967,4.0
-25.64956242251192,2.0
-27.68025634634687,1.0
+					<series title="count" type="b(1.524432)" color="0x0000ff" encoding="csv">11.83626018681036,14.0
+13.360691840408029,15.0
+14.885123494005697,11.0
+16.409555147603363,16.0
+17.933986801201034,4.0
+19.4584184547987,4.0
+20.98285010839637,2.0
+22.507281761994037,1.0
+24.031713415591703,5.0
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">18.410070815304994,0.0
-18.410070815304994,14.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.417553730939154,0.0
+16.417553730939154,16.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.0307, bucket count=9
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5244, bucket count=9
 Runs: 72 in total, 72 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [11.43, 29.71]
-Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
+Span of displayed sample: [11.84, 25.56]
+Mean estimate of displayed sample: 16.42 ± 0.8056 (95% CI)</comment>
 				</plot>
 			</result>
 		</query>
@@ -550,88 +549,88 @@ Mean estimate of displayed sample: 18.41 ± 0.9493 (95% CI)</comment>
 			<formula>E[&lt;=50; 10](min: tracker.min_time)</formula>
 			<comment/>
 			<option key="--diagnostic" value="1"/>
-			<result outcome="success" type="quantity" value="22.6099 ± 3.13494 (95% CI)" timestamp="2025-08-09 15:43:55 +0200">
+			<result outcome="success" type="quantity" value="16.2504 ± 1.86783 (95% CI)" timestamp="2025-08-12 14:53:17 +0200">
 				<option key="--diagnostic" value="1"/>
-				<details>22.6099 ± 3.13494 (95% CI)</details>
+				<details>16.2504 ± 1.86783 (95% CI)</details>
 				<plot title="Probability Density Distribution" xaxis="min: tracker.min_time" yaxis="probability density">
-					<series title="density" type="b(3.216656)" color="0x0000ff" encoding="csv">15.845261899752643,0.06217636637161076
-19.061918190097046,0.09326454955741613
-22.27857448044145,0.03108818318580538
-25.495230770785856,0.12435273274322152
+					<series title="density" type="b(2.120298)" color="0x0000ff" encoding="csv">13.009184328373522,0.18865269730163434
+15.129482663469389,0.14148952297622575
+17.249780998565257,0.09432634865081717
+19.370079333661124,0.047163174325408584
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">22.609870546954436,0.0
-22.609870546954436,0.12435273274322152
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.25041977713382,0.0
+16.25041977713382,0.18865269730163434
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.2167, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.1203, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.85, 28.71]
-Mean estimate of displayed sample: 22.61 ± 3.135 (95% CI)</comment>
+Span of displayed sample: [13.01, 21.49]
+Mean estimate of displayed sample: 16.25 ± 1.868 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Distribution" xaxis="min: tracker.min_time" yaxis="probability">
-					<series title="probability" type="b(3.216656)" color="0x0000ff" encoding="csv">15.845261899752643,0.2
-19.061918190097046,0.3
-22.27857448044145,0.1
-25.495230770785856,0.4
+					<series title="probability" type="b(2.120298)" color="0x0000ff" encoding="csv">13.009184328373522,0.4
+15.129482663469389,0.3
+17.249780998565257,0.2
+19.370079333661124,0.1
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">22.609870546954436,0.0
-22.609870546954436,0.4
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.25041977713382,0.0
+16.25041977713382,0.4
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.2167, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.1203, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.85, 28.71]
-Mean estimate of displayed sample: 22.61 ± 3.135 (95% CI)</comment>
+Span of displayed sample: [13.01, 21.49]
+Mean estimate of displayed sample: 16.25 ± 1.868 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Distribution" xaxis="min: tracker.min_time" yaxis="probability">
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">15.845261899752643,0.0
-19.061918190097046,0.2
-22.27857448044145,0.5
-25.495230770785856,0.6
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">13.009184328373522,0.0
+15.129482663469389,0.4
+17.249780998565257,0.7
+19.370079333661124,0.9
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">22.609870546954436,0.0
-22.609870546954436,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.25041977713382,0.0
+16.25041977713382,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.2167, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.1203, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.85, 28.71]
-Mean estimate of displayed sample: 22.61 ± 3.135 (95% CI)</comment>
+Span of displayed sample: [13.01, 21.49]
+Mean estimate of displayed sample: 16.25 ± 1.868 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Confidence Intervals" xaxis="min: tracker.min_time" yaxis="probability">
-					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">15.845261899752643,0.30849710781876083
-19.061918190097046,0.5560954623076415
-22.27857448044145,0.8129139715526015
-25.495230770785856,0.8784477418801728
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">13.009184328373522,0.30849710781876083
+15.129482663469389,0.7376219233930549
+17.249780998565257,0.9332604888222655
+19.370079333661124,0.9974714214555382
 					</series>
-					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">15.845261899752643,0.0
-19.061918190097046,0.025210726326833372
-22.27857448044145,0.18708602844739852
-25.495230770785856,0.26237807660694507
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">13.009184328373522,0.0
+15.129482663469389,0.12155225811982719
+17.249780998565257,0.3475471499400027
+19.370079333661124,0.5549838829718046
 					</series>
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">15.845261899752643,0.0
-19.061918190097046,0.2
-22.27857448044145,0.5
-25.495230770785856,0.6
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">13.009184328373522,0.0
+15.129482663469389,0.4
+17.249780998565257,0.7
+19.370079333661124,0.9
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">22.609870546954436,0.0
-22.609870546954436,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.25041977713382,0.0
+16.25041977713382,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.2167, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.1203, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.85, 28.71]
-Mean estimate of displayed sample: 22.61 ± 3.135 (95% CI)</comment>
+Span of displayed sample: [13.01, 21.49]
+Mean estimate of displayed sample: 16.25 ± 1.868 (95% CI)</comment>
 				</plot>
 				<plot title="Frequency Histogram" xaxis="min: tracker.min_time" yaxis="count">
-					<series title="count" type="b(3.216656)" color="0x0000ff" encoding="csv">15.845261899752643,2.0
-19.061918190097046,3.0
-22.27857448044145,1.0
-25.495230770785856,4.0
+					<series title="count" type="b(2.120298)" color="0x0000ff" encoding="csv">13.009184328373522,4.0
+15.129482663469389,3.0
+17.249780998565257,2.0
+19.370079333661124,1.0
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">22.609870546954436,0.0
-22.609870546954436,4.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">16.25041977713382,0.0
+16.25041977713382,4.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.2167, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.1203, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.85, 28.71]
-Mean estimate of displayed sample: 22.61 ± 3.135 (95% CI)</comment>
+Span of displayed sample: [13.01, 21.49]
+Mean estimate of displayed sample: 16.25 ± 1.868 (95% CI)</comment>
 				</plot>
 			</result>
 		</query>
@@ -639,160 +638,162 @@ Mean estimate of displayed sample: 22.61 ± 3.135 (95% CI)</comment>
 			<formula>E[&lt;=50; 10] (max: tracker.max_time)</formula>
 			<comment/>
 			<option key="--diagnostic" value="-1"/>
-			<result outcome="success" type="quantity" value="21.9087 ± 2.82026 (95% CI)" timestamp="2025-08-09 15:43:57 +0200">
+			<result outcome="success" type="quantity" value="17.779 ± 2.24057 (95% CI)" timestamp="2025-08-12 14:53:17 +0200">
 				<option key="--diagnostic" value="-1"/>
-				<details>21.9087 ± 2.82026 (95% CI)</details>
+				<details>17.779 ± 2.24057 (95% CI)</details>
 				<plot title="Probability Density Distribution" xaxis="max: tracker.max_time" yaxis="probability density">
-					<series title="density" type="b(3.045180)" color="0x0000ff" encoding="csv">15.789914252702147,0.03283877984954152
-18.835094386013225,0.16419389924770758
-21.880274519324303,0.03283877984954152
-24.925454652635384,0.09851633954862456
+					<series title="density" type="b(2.389702)" color="0x0000ff" encoding="csv">14.00071179829363,0.16738490240247028
+16.390413582975597,0.1255386768018527
+18.78011536765756,0.04184622560061757
+21.16981715233953,0.08369245120123514
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">21.90873149001424,0.0
-21.90873149001424,0.16419389924770758
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.77901777338185,0.0
+17.77901777338185,0.16738490240247028
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.0452, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.3897, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.79, 27.97]
-Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
+Span of displayed sample: [14, 23.56]
+Mean estimate of displayed sample: 17.78 ± 2.241 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Distribution" xaxis="max: tracker.max_time" yaxis="probability">
-					<series title="probability" type="b(3.045180)" color="0x0000ff" encoding="csv">15.789914252702147,0.1
-18.835094386013225,0.5
-21.880274519324303,0.1
-24.925454652635384,0.3
+					<series title="probability" type="b(2.389702)" color="0x0000ff" encoding="csv">14.00071179829363,0.4
+16.390413582975597,0.3
+18.78011536765756,0.1
+21.16981715233953,0.2
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">21.90873149001424,0.0
-21.90873149001424,0.5
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.77901777338185,0.0
+17.77901777338185,0.4
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.0452, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.3897, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.79, 27.97]
-Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
+Span of displayed sample: [14, 23.56]
+Mean estimate of displayed sample: 17.78 ± 2.241 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Distribution" xaxis="max: tracker.max_time" yaxis="probability">
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">15.789914252702147,0.0
-18.835094386013225,0.1
-21.880274519324303,0.6
-24.925454652635384,0.7
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">14.00071179829363,0.0
+16.390413582975597,0.4
+18.78011536765756,0.7
+21.16981715233953,0.8
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">21.90873149001424,0.0
-21.90873149001424,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.77901777338185,0.0
+17.77901777338185,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.0452, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.3897, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.79, 27.97]
-Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
+Span of displayed sample: [14, 23.56]
+Mean estimate of displayed sample: 17.78 ± 2.241 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Confidence Intervals" xaxis="max: tracker.max_time" yaxis="probability">
-					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">15.789914252702147,0.30849710781876083
-18.835094386013225,0.44501611702819543
-21.880274519324303,0.8784477418801728
-24.925454652635384,0.9332604888222655
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">14.00071179829363,0.30849710781876083
+16.390413582975597,0.7376219233930549
+18.78011536765756,0.9332604888222655
+21.16981715233953,0.9747892736731666
 					</series>
-					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">15.789914252702147,0.0
-18.835094386013225,0.0025285785444617848
-21.880274519324303,0.26237807660694507
-24.925454652635384,0.3475471499400027
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">14.00071179829363,0.0
+16.390413582975597,0.12155225811982719
+18.78011536765756,0.3475471499400027
+21.16981715233953,0.44390453769235844
 					</series>
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">15.789914252702147,0.0
-18.835094386013225,0.1
-21.880274519324303,0.6
-24.925454652635384,0.7
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">14.00071179829363,0.0
+16.390413582975597,0.4
+18.78011536765756,0.7
+21.16981715233953,0.8
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">21.90873149001424,0.0
-21.90873149001424,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.77901777338185,0.0
+17.77901777338185,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.0452, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.3897, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.79, 27.97]
-Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
+Span of displayed sample: [14, 23.56]
+Mean estimate of displayed sample: 17.78 ± 2.241 (95% CI)</comment>
 				</plot>
 				<plot title="Frequency Histogram" xaxis="max: tracker.max_time" yaxis="count">
-					<series title="count" type="b(3.045180)" color="0x0000ff" encoding="csv">15.789914252702147,1.0
-18.835094386013225,5.0
-21.880274519324303,1.0
-24.925454652635384,3.0
+					<series title="count" type="b(2.389702)" color="0x0000ff" encoding="csv">14.00071179829363,4.0
+16.390413582975597,3.0
+18.78011536765756,1.0
+21.16981715233953,2.0
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">21.90873149001424,0.0
-21.90873149001424,5.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.77901777338185,0.0
+17.77901777338185,4.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=3.0452, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=2.3897, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [15.79, 27.97]
-Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
+Span of displayed sample: [14, 23.56]
+Mean estimate of displayed sample: 17.78 ± 2.241 (95% CI)</comment>
 				</plot>
 			</result>
 		</query>
 		<query>
 			<formula>simulate [&lt;=50; 10] { sum(i:id_p) energy[i] }</formula>
 			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-08-09 15:41:54 +0200">
+			<result outcome="success" type="quality" timestamp="2025-08-12 14:53:17 +0200">
 				<plot title="Simulations (10)" xaxis="time" yaxis="value">
 					<series title="sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]" type="l" color="0xff0000" encoding="csv">0.0,0.0
-3.595974239055068,503.43639346770954
-4.707526092417538,570.1295046694577
-6.8490884359925985,720.0388687197119
-16.44353103544563,1295.7054246868938
-18.435810420196503,1554.7017447045073
-50.0,1554.7017447045073
+2.374967279843986,284.9960735812783
+4.300524915102869,362.01837899163365
+6.55429654289037,632.4709743261337
+11.413557666819543,826.8414192833006
+14.835087738931179,1203.2097272155806
+20.045175104867667,1411.6132218530402
+50.0,1411.6132218530402
 					</series>
 					<series title="" type="l" color="0xff0909" encoding="csv">0.0,0.0
-1.1829793718643486,165.6171120610088
-5.785510356537999,487.79428098816425
-7.634368509519846,746.6344224056229
-13.21508331983826,1081.477311024728
-18.162001123330658,1724.5766254787395
-50.0,1724.5766254787395
+7.5921279401518404,911.0553528182209
+17.60051070852205,1311.3906635530293
+50.0,1311.3906635530293
 					</series>
 					<series title="" type="l" color="0xff1212" encoding="csv">0.0,0.0
-3.806733830709044,532.9427362992661
-6.5589339337311685,698.0747424805936
-9.47080702893436,1105.7369758090404
-29.741847070399672,2321.999378296959
-50.0,2321.999378296959
+7.09537396626547,851.4448759518564
+7.223165015095375,856.5565179050526
+11.122977251989298,1285.5358639633841
+50.0,1285.5358639633841
 					</series>
 					<series title="" type="l" color="0xff1b1b" encoding="csv">0.0,0.0
-8.809878974221647,1233.3830563910306
-10.705377662554383,1347.1129776909947
-12.772873521782458,1615.8874393906444
-50.0,1615.8874393906444
+8.579778990708293,1029.573478884995
+18.248524609021842,1416.323303617537
+50.0,1416.323303617537
 					</series>
 					<series title="" type="l" color="0xff2424" encoding="csv">0.0,0.0
-3.196278585527411,447.47900197383757
-6.452575409319253,642.8568114013481
-9.91883823338908,1128.1336067711238
-12.818140286020935,1505.042873613265
-18.434416332282126,1842.0194363889366
-50.0,1842.0194363889366
+3.4141752193681905,409.70102632418286
+4.167365172877908,439.82862446457153
+6.409349819179624,708.8667820207775
+12.098875692579895,936.4478169567883
+15.576005312148482,1318.9320751093328
+20.444278035778552,1513.6629840545356
+50.0,1513.6629840545356
 					</series>
 					<series title="" type="l" color="0xff2d2d" encoding="csv">0.0,0.0
-5.856771418264367,409.9739992785057
-8.054176382160046,717.6106942239007
-24.77469283947721,1720.8416816629306
-50.0,1720.8416816629306
+6.997060890775174,839.6473068930209
+11.409750464372337,1016.1548898369074
+12.679411051329225,1155.8175544021651
+50.0,1155.8175544021651
 					</series>
 					<series title="" type="l" color="0xff3636" encoding="csv">0.0,0.0
-5.336613438857299,747.1258814400217
-17.704582904465497,1489.2040493765137
-50.0,1489.2040493765137
+8.466215329123457,1015.9458394948149
+17.065113383810967,1359.9017616823153
+50.0,1359.9017616823153
 					</series>
 					<series title="" type="l" color="0xff3e3e" encoding="csv">0.0,0.0
-12.00864754151553,840.6053279060872
-16.632212672421733,1118.0192357604594
-50.0,1118.0192357604594
+2.8660299698822205,343.92359638586646
+5.2134807938709855,437.8216293454171
+9.260251968633384,923.4341703169048
+12.10108246607706,1235.9255250357091
+50.0,1235.9255250357091
 					</series>
 					<series title="" type="l" color="0xff4747" encoding="csv">0.0,0.0
-9.98323320186281,1397.6526482607933
-14.582364323083311,1673.6005155340235
-50.0,1673.6005155340235
+2.885625591501594,346.2750709801913
+5.788051216863096,462.3720959946514
+9.825895205140114,946.9133745878935
+14.783681631088257,1492.2698814421892
+50.0,1492.2698814421892
 					</series>
 					<series title="" type="l" color="0xff5050" encoding="csv">0.0,0.0
-2.9396226820535962,411.54717548750347
-5.776841007638723,610.1524582784623
-7.761256641242653,887.9706469830126
-20.112297565676272,1629.0331024490297
-50.0,1629.0331024490297
+3.9064841442741463,468.77809731289756
+4.023716862779111,473.4674060530961
+8.556467920076102,1017.397532928735
+10.01056742388755,1177.3484783479944
+15.008257073815912,1377.2560643451288
+50.0,1377.2560643451288
 					</series>
 					<comment/>
 				</plot>
@@ -801,82 +802,71 @@ Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
 		<query>
 			<formula>simulate [&lt;=50; 10] { (sum(i:id_p) energy[i])/1000 }</formula>
 			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-08-09 15:35:35 +0200">
+			<result outcome="success" type="quality" timestamp="2025-08-12 14:53:17 +0200">
 				<plot title="Simulations (10)" xaxis="time" yaxis="value">
 					<series title="(sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]) / 1000" type="l" color="0xff0000" encoding="csv">0.0,0.0
-4.623672123067081,0.3236570486146957
-7.2678484581410885,0.6938417355250567
-10.7894326659846,0.9403526300741025
-17.405610158573836,1.3373232796294567
-50.0,1.3373232796294567
+2.3686036108992994,0.2842324333079159
+4.608915510121733,0.37384490927681324
+9.683967555873096,0.9828511547669768
+13.619354077388975,1.4157436721337235
+50.0,1.4157436721337235
 					</series>
 					<series title="" type="l" color="0xff0909" encoding="csv">0.0,0.0
-4.74533151788637,0.33217320625204594
-10.136700811937713,1.0869649074192336
-13.610022322274746,1.538496703763048
-50.0,1.538496703763048
+3.828018101863564,0.4593621722236277
+4.632357356604189,0.49153574241325265
+9.001695749815553,1.0158563495986164
+12.004885971080512,1.3462072739377617
+50.0,1.3462072739377617
 					</series>
 					<series title="" type="l" color="0xff1212" encoding="csv">0.0,0.0
-2.4454583520789246,0.34236416929104946
-7.058718299472014,0.6652923656085656
-11.711866390923474,0.9444812510956531
-14.77918309907845,1.3432324231558002
-19.203885950180208,1.6087145942219057
-50.0,1.6087145942219057
+2.8964478573761885,0.34757374288514264
+4.4569024364463985,0.40999192604795104
+9.831113637890667,1.0548972702212631
+10.724351435370169,1.1531534279440083
+15.971499193861506,1.3630393382836619
+50.0,1.3630393382836619
 					</series>
 					<series title="" type="l" color="0xff1b1b" encoding="csv">0.0,0.0
-3.2511734808795163,0.45516428732313224
-5.300493310205638,0.5781234770826995
-10.934445684045265,1.366876809420247
-18.378712255042046,1.8135328036800542
-50.0,1.8135328036800542
+7.721872380468994,0.9266246856562793
+11.414715921971947,1.0743384273163974
+13.147595123387873,1.2649551394721492
+50.0,1.2649551394721492
 					</series>
 					<series title="" type="l" color="0xff2424" encoding="csv">0.0,0.0
-7.354258035775275,0.5147980625042693
-11.835606251661515,1.1421868127283428
-14.449208817910403,1.4819551463406986
-19.165944029111415,1.764959259012759
-50.0,1.764959259012759
+7.797866472043097,0.9357439766451716
+17.182150833308697,1.3111153510957956
+50.0,1.3111153510957956
 					</series>
 					<series title="" type="l" color="0xff2d2d" encoding="csv">0.0,0.0
-2.060001171659678,0.14420008201617748
-5.439241408836097,0.6172937152208762
-6.328534701373428,0.6795442456984893
-7.432287590112537,0.8340696501219645
-17.12096411921084,1.4153902418678626
-19.03077653190121,1.663665855517611
-50.0,1.663665855517611
+7.773984088729621,0.9328780906475543
+12.718258724082261,1.13064907606166
+15.533489049877971,1.440324411899188
+50.0,1.440324411899188
 					</series>
 					<series title="" type="l" color="0xff3636" encoding="csv">0.0,0.0
-7.9479668689891705,1.1127153616584837
-18.40019301744178,1.7398489305656404
-50.0,1.7398489305656404
+7.656382824759931,0.9187659389711916
+7.9883859163354565,0.9320460626342127
+11.346487756932103,1.3014372650998438
+50.0,1.3014372650998438
 					</series>
 					<series title="" type="l" color="0xff3e3e" encoding="csv">0.0,0.0
-3.3723992174491295,0.4721358904428781
-4.313618093263358,0.5286090229917317
-7.212192025966942,0.9344093735702336
-9.410501951351762,1.0663079690933228
-12.221432046499103,1.4317288814624771
-17.51597478147596,1.7494014455610887
-50.0,1.7494014455610887
+6.478176357690245,0.7773811629228294
+7.749615020214629,0.8282387094238047
+12.19767930833907,1.3175257811174934
+50.0,1.3175257811174934
 					</series>
 					<series title="" type="l" color="0xff4747" encoding="csv">0.0,0.0
-3.2972995634190747,0.4616219388786704
-4.169346582144499,0.5139447600021958
-7.5357919223606595,0.7495959338173271
-20.008375282399356,1.497950935419649
-21.214354388881475,1.6547282192623243
-50.0,1.6547282192623243
+7.348746848758311,0.8818496218509974
+7.967152502125569,0.9065858479856876
+11.616822462732411,1.3080495436524404
+50.0,1.3080495436524404
 					</series>
 					<series title="" type="l" color="0xff5050" encoding="csv">0.0,0.0
-1.0889714742079377,0.15245600638911128
-5.022848624270409,0.4278274068934843
-7.614839682821184,0.7907061550905928
-13.439013658091426,1.1983983333595096
-14.850676186822152,1.2830980850833535
-17.773363674964553,1.6630474585418655
-50.0,1.6630474585418655
+3.1237843567505483,0.3748541228100658
+5.2179094129242,0.4586191250570119
+9.914060150273144,1.0221572135388852
+11.922162089296151,1.2430484268314157
+50.0,1.2430484268314157
 					</series>
 					<comment/>
 				</plot>
@@ -885,87 +875,87 @@ Mean estimate of displayed sample: 21.91 ± 2.82 (95% CI)</comment>
 		<query>
 			<formula>E[&lt;=100; 10](max: (sum(i:id_p) energy[i])/1000)</formula>
 			<comment/>
-			<result outcome="success" type="quantity" value="1.39069 ± 0.141184 (95% CI)" timestamp="2025-08-09 15:42:57 +0200">
-				<details>1.39069 ± 0.141184 (95% CI)</details>
+			<result outcome="success" type="quantity" value="1.3792 ± 0.0920168 (95% CI)" timestamp="2025-08-12 14:53:17 +0200">
+				<details>1.3792 ± 0.0920168 (95% CI)</details>
 				<plot title="Probability Density Distribution" xaxis="max: (sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]) / 1000" yaxis="probability density">
-					<series title="density" type="b(0.164831)" color="0x0000ff" encoding="csv">1.1161304788004278,1.2133605299728232
-1.280961948969051,2.4267210599456464
-1.4457934191376738,1.8200407949592348
-1.6106248893062969,0.6066802649864116
+					<series title="density" type="b(0.100739)" color="0x0000ff" encoding="csv">1.1700676714023843,1.9853283399786934
+1.2708066756127139,2.97799250996804
+1.3715456798230432,2.97799250996804
+1.4722846840333728,1.9853283399786934
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.390686507598923,0.0
-1.390686507598923,2.4267210599456464
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.3791968029052193,0.0
+1.3791968029052193,2.9779925099680398
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.16483, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.10074, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [1.116, 1.775]
-Mean estimate of displayed sample: 1.391 ± 0.1412 (95% CI)</comment>
+Span of displayed sample: [1.17, 1.573]
+Mean estimate of displayed sample: 1.379 ± 0.09202 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Distribution" xaxis="max: (sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]) / 1000" yaxis="probability">
-					<series title="probability" type="b(0.164831)" color="0x0000ff" encoding="csv">1.1161304788004278,0.2
-1.280961948969051,0.4
-1.4457934191376738,0.3
-1.6106248893062969,0.1
+					<series title="probability" type="b(0.100739)" color="0x0000ff" encoding="csv">1.1700676714023843,0.2
+1.2708066756127139,0.3
+1.3715456798230432,0.3
+1.4722846840333728,0.2
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.390686507598923,0.0
-1.390686507598923,0.4
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.3791968029052193,0.0
+1.3791968029052193,0.3
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.16483, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.10074, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [1.116, 1.775]
-Mean estimate of displayed sample: 1.391 ± 0.1412 (95% CI)</comment>
+Span of displayed sample: [1.17, 1.573]
+Mean estimate of displayed sample: 1.379 ± 0.09202 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Distribution" xaxis="max: (sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]) / 1000" yaxis="probability">
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">1.1161304788004278,0.0
-1.280961948969051,0.2
-1.4457934191376738,0.6
-1.6106248893062969,0.9
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">1.1700676714023843,0.0
+1.2708066756127139,0.2
+1.3715456798230432,0.5
+1.4722846840333728,0.8
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.390686507598923,0.0
-1.390686507598923,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.3791968029052193,0.0
+1.3791968029052193,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.16483, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.10074, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [1.116, 1.775]
-Mean estimate of displayed sample: 1.391 ± 0.1412 (95% CI)</comment>
+Span of displayed sample: [1.17, 1.573]
+Mean estimate of displayed sample: 1.379 ± 0.09202 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Confidence Intervals" xaxis="max: (sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]) / 1000" yaxis="probability">
-					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">1.1161304788004278,0.30849710781876083
-1.280961948969051,0.5560954623076415
-1.4457934191376738,0.8784477418801728
-1.6106248893062969,0.9974714214555382
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">1.1700676714023843,0.30849710781876083
+1.2708066756127139,0.5560954623076415
+1.3715456798230432,0.8129139715526015
+1.4722846840333728,0.9747892736731666
 					</series>
-					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">1.1161304788004278,0.0
-1.280961948969051,0.025210726326833372
-1.4457934191376738,0.26237807660694507
-1.6106248893062969,0.5549838829718046
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">1.1700676714023843,0.0
+1.2708066756127139,0.025210726326833372
+1.3715456798230432,0.18708602844739852
+1.4722846840333728,0.44390453769235844
 					</series>
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">1.1161304788004278,0.0
-1.280961948969051,0.2
-1.4457934191376738,0.6
-1.6106248893062969,0.9
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">1.1700676714023843,0.0
+1.2708066756127139,0.2
+1.3715456798230432,0.5
+1.4722846840333728,0.8
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.390686507598923,0.0
-1.390686507598923,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.3791968029052193,0.0
+1.3791968029052193,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.16483, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.10074, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [1.116, 1.775]
-Mean estimate of displayed sample: 1.391 ± 0.1412 (95% CI)</comment>
+Span of displayed sample: [1.17, 1.573]
+Mean estimate of displayed sample: 1.379 ± 0.09202 (95% CI)</comment>
 				</plot>
 				<plot title="Frequency Histogram" xaxis="max: (sum (i:(const (label id_p:(range (int) &quot;0&quot; &quot;N - 1&quot;)))) energy[i]) / 1000" yaxis="count">
-					<series title="count" type="b(0.164831)" color="0x0000ff" encoding="csv">1.1161304788004278,2.0
-1.280961948969051,4.0
-1.4457934191376738,3.0
-1.6106248893062969,1.0
+					<series title="count" type="b(0.100739)" color="0x0000ff" encoding="csv">1.1700676714023843,2.0
+1.2708066756127139,3.0
+1.3715456798230432,3.0
+1.4722846840333728,2.0
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.390686507598923,0.0
-1.390686507598923,4.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">1.3791968029052193,0.0
+1.3791968029052193,3.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.16483, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.10074, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [1.116, 1.775]
-Mean estimate of displayed sample: 1.391 ± 0.1412 (95% CI)</comment>
+Span of displayed sample: [1.17, 1.573]
+Mean estimate of displayed sample: 1.379 ± 0.09202 (95% CI)</comment>
 				</plot>
 			</result>
 		</query>
@@ -974,240 +964,251 @@ Mean estimate of displayed sample: 1.391 ± 0.1412 (95% CI)</comment>
 			<comment/>
 		</query>
 		<query>
-			<formula>Pr[&lt;=100] (&lt;&gt;p1.Failed)</formula>
+			<formula>Pr[&lt;=30] (&lt;&gt;p1.Failed)</formula>
 			<comment/>
-			<result outcome="success" type="interval" value="≤ 0.0499441 (95% CI)" timestamp="2025-08-09 15:36:22 +0200">
+			<result outcome="success" type="interval" value="≤ 0.0499441 (95% CI)" timestamp="2025-08-12 14:53:17 +0200">
 				<details>≤ 0.0499441 (95% CI)</details>
 			</result>
 		</query>
 		<query>
-			<formula>Pr[&lt;=100] (&lt;&gt;p2.Failed)</formula>
+			<formula>Pr[&lt;=30] (&lt;&gt;p2.Failed)</formula>
 			<comment/>
-			<result outcome="success" type="interval" value="≤ 0.0499441 (95% CI)" timestamp="2025-08-09 15:36:22 +0200">
+			<result outcome="success" type="interval" value="≤ 0.0499441 (95% CI)" timestamp="2025-08-12 14:53:17 +0200">
 				<details>≤ 0.0499441 (95% CI)</details>
 			</result>
 		</query>
 		<query>
 			<formula>Pr[&lt;=30] (&lt;&gt;p3.Failed)</formula>
 			<comment/>
-			<result outcome="success" type="quantity" value="0.401742 ± 0.0491909 (95% CI)" timestamp="2025-08-09 15:41:30 +0200">
-				<details>0.401742 ± 0.0491909 (95% CI)</details>
+			<result outcome="success" type="quantity" value="0.448403 ± 0.0495764 (95% CI)" timestamp="2025-09-08 16:15:28 +0200">
+				<details>0.448403 ± 0.0495764 (95% CI)</details>
 				<plot title="Probability Density Distribution" xaxis="run duration in time" yaxis="probability density">
-					<series title="density" type="b(1.429152)" color="0x0000ff" encoding="csv">2.1768374890089035,0.0315661219817665
-3.605989349378247,0.03682714231206092
-5.03514120974759,0.042088162642355334
-6.464293070116934,0.03331979542519797
-7.893444930486277,0.0315661219817665
-9.32259679085562,0.029812448538335028
-10.751748651224965,0.019290407877746194
-12.180900511594308,0.010522040660588833
-13.61005237196365,0.01578306099088325
-15.039204232332994,0.005261020330294417
-16.468356092702336,0.010522040660588833
-17.89750795307168,0.005261020330294417
-19.326659813441026,0.00876836721715736
+					<series title="density" type="b(1.575368)" color="0x0000ff" encoding="csv">2.063181942794472,0.050278985694621296
+3.638550254183312,0.05499264060349204
+5.213918565572152,0.03770923927096597
+6.789286876960993,0.0408516758768798
+8.364655188349833,0.01728340133252607
+9.940023499738674,0.0204258379384399
+11.515391811127515,0.01728340133252607
+13.090760122516354,0.007856091514784577
+14.666128433905195,0.018854619635482985
+16.241496745294036,0.009427309817741493
+17.816865056682875,0.006284873211827662
+19.392233368071714,0.0
+20.967601679460557,0.0015712183029569155
+22.542969990849397,0.0015712183029569155
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,0.042088162642355334
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,0.054992640603492036
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Density Confidence Intervals" xaxis="run duration in time" yaxis="probability density">
-					<series title="upper limit" type="b(1.429152)" color="0xa0a0ff" encoding="csv">2.1768374890089035,0.07036236423302776
-3.605989349378247,0.07933014624295001
-5.03514120974759,0.08817956604805563
-6.464293070116934,0.07336628922993509
-7.893444930486277,0.07036236423302776
-9.32259679085562,0.06734228488239642
-10.751748651224965,0.04879219326541641
-12.180900511594308,0.0324416801846626
-13.61005237196365,0.04238591633344322
-15.039204232332994,0.021814812014970236
-16.468356092702336,0.0324416801846626
-17.89750795307168,0.021814812014970236
-19.326659813441026,0.02900023830855714
+					<series title="upper limit" type="b(1.575368)" color="0xa0a0ff" encoding="csv">2.063181942794472,0.10997946382168261
+3.638550254183312,0.11842689417627529
+5.213918565572152,0.0871044395972369
+6.789286876960993,0.09287766297254982
+8.364655188349833,0.04819487853174062
+9.940023499738674,0.05439719281620847
+11.515391811127515,0.04819487853174062
+13.090760122516354,0.02864429520066416
+14.666128433905195,0.051309923096318946
+16.241496745294036,0.03204369602426758
+17.816865056682875,0.025155214970209068
+19.392233368071714,0.009089329753605269
+20.967601679460557,0.013713418760243613
+22.542969990849397,0.013713418760243613
 					</series>
-					<series title="lower limit" type="b(1.429152)" color="0x0000ff" encoding="csv">2.1768374890089035,0.026952554752828567
-3.605989349378247,0.03287134475424316
-5.03514120974759,0.03891599956608622
-6.464293070116934,0.028909814553433482
-7.893444930486277,0.026952554752828567
-9.32259679085562,0.025012639533282467
-10.751748651224965,0.013840930812701527
-12.180900511594308,0.005538003373789729
-13.61005237196365,0.010364890716073109
-15.039204232332994,0.0015532488056123504
-16.468356092702336,0.005538003373789729
-17.89750795307168,0.0015532488056123504
-19.326659813441026,0.004081069051840623
+					<series title="lower limit" type="b(1.575368)" color="0x0000ff" encoding="csv">2.063181942794472,0.054807052478846104
+3.638550254183312,0.061084962636282124
+5.213918565572152,0.03842965929717323
+6.789286876960993,0.042466911503554805
+8.364655188349833,0.013668660545845344
+9.940023499738674,0.017242604238172195
+11.515391811127515,0.013668660545845344
+13.090760122516354,0.004030411114447761
+14.666128433905195,0.01544020795488196
+16.241496745294036,0.005469224252817691
+17.816865056682875,0.002704090125951999
+19.392233368071714,0.0
+20.967601679460557,6.266587795710816E-5
+22.542969990849397,6.266587795710816E-5
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,0.06170062712948288
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,0.07517409949161061
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Distribution" xaxis="run duration in time" yaxis="probability">
-					<series title="probability" type="b(1.429152)" color="0x0000ff" encoding="csv">2.1768374890089035,0.045112781954887216
-3.605989349378247,0.05263157894736842
-5.03514120974759,0.06015037593984962
-6.464293070116934,0.047619047619047616
-7.893444930486277,0.045112781954887216
-9.32259679085562,0.042606516290726815
-10.751748651224965,0.02756892230576441
-12.180900511594308,0.015037593984962405
-13.61005237196365,0.022556390977443608
-15.039204232332994,0.007518796992481203
-16.468356092702336,0.015037593984962405
-17.89750795307168,0.007518796992481203
-19.326659813441026,0.012531328320802004
+					<series title="probability" type="b(1.575368)" color="0x0000ff" encoding="csv">2.063181942794472,0.07920792079207921
+3.638550254183312,0.08663366336633663
+5.213918565572152,0.0594059405940594
+6.789286876960993,0.06435643564356436
+8.364655188349833,0.027227722772277228
+9.940023499738674,0.03217821782178218
+11.515391811127515,0.027227722772277228
+13.090760122516354,0.012376237623762377
+14.666128433905195,0.0297029702970297
+16.241496745294036,0.01485148514851485
+17.816865056682875,0.009900990099009901
+19.392233368071714,0.0
+20.967601679460557,0.0024752475247524753
+22.542969990849397,0.0024752475247524753
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,0.06015037593984962
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,0.08663366336633663
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Confidence Intervals" xaxis="run duration in time" yaxis="probability">
-					<series title="upper limit" type="b(1.429152)" color="0xa0a0ff" encoding="csv">2.1768374890089035,0.07036236423302776
-3.605989349378247,0.07933014624295001
-5.03514120974759,0.08817956604805563
-6.464293070116934,0.07336628922993509
-7.893444930486277,0.07036236423302776
-9.32259679085562,0.06734228488239642
-10.751748651224965,0.04879219326541641
-12.180900511594308,0.0324416801846626
-13.61005237196365,0.04238591633344322
-15.039204232332994,0.021814812014970236
-16.468356092702336,0.0324416801846626
-17.89750795307168,0.021814812014970236
-19.326659813441026,0.02900023830855714
+					<series title="upper limit" type="b(1.575368)" color="0xa0a0ff" encoding="csv">2.063181942794472,0.10997946382168261
+3.638550254183312,0.11842689417627529
+5.213918565572152,0.0871044395972369
+6.789286876960993,0.09287766297254982
+8.364655188349833,0.04819487853174062
+9.940023499738674,0.05439719281620847
+11.515391811127515,0.04819487853174062
+13.090760122516354,0.02864429520066416
+14.666128433905195,0.051309923096318946
+16.241496745294036,0.03204369602426758
+17.816865056682875,0.025155214970209068
+19.392233368071714,0.009089329753605269
+20.967601679460557,0.013713418760243613
+22.542969990849397,0.013713418760243613
 					</series>
-					<series title="lower limit" type="b(1.429152)" color="0x0000ff" encoding="csv">2.1768374890089035,0.026952554752828567
-3.605989349378247,0.03287134475424316
-5.03514120974759,0.03891599956608622
-6.464293070116934,0.028909814553433482
-7.893444930486277,0.026952554752828567
-9.32259679085562,0.025012639533282467
-10.751748651224965,0.013840930812701527
-12.180900511594308,0.005538003373789729
-13.61005237196365,0.010364890716073109
-15.039204232332994,0.0015532488056123504
-16.468356092702336,0.005538003373789729
-17.89750795307168,0.0015532488056123504
-19.326659813441026,0.004081069051840623
+					<series title="lower limit" type="b(1.575368)" color="0x0000ff" encoding="csv">2.063181942794472,0.054807052478846104
+3.638550254183312,0.061084962636282124
+5.213918565572152,0.03842965929717323
+6.789286876960993,0.042466911503554805
+8.364655188349833,0.013668660545845344
+9.940023499738674,0.017242604238172195
+11.515391811127515,0.013668660545845344
+13.090760122516354,0.004030411114447761
+14.666128433905195,0.01544020795488196
+16.241496745294036,0.005469224252817691
+17.816865056682875,0.002704090125951999
+19.392233368071714,0.0
+20.967601679460557,6.266587795710816E-5
+22.542969990849397,6.266587795710816E-5
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,0.08817956604805563
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,0.11842689417627529
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Distribution" xaxis="run duration in time" yaxis="probability">
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">2.1768374890089035,0.0
-3.605989349378247,0.045112781954887216
-5.03514120974759,0.09774436090225563
-6.464293070116934,0.15789473684210525
-7.893444930486277,0.20551378446115287
-9.32259679085562,0.2506265664160401
-10.751748651224965,0.2932330827067669
-12.180900511594308,0.3208020050125313
-13.61005237196365,0.3358395989974937
-15.039204232332994,0.3583959899749373
-16.468356092702336,0.3659147869674185
-17.89750795307168,0.38095238095238093
-19.326659813441026,0.38847117794486213
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">2.063181942794472,0.0
+3.638550254183312,0.07920792079207921
+5.213918565572152,0.16584158415841585
+6.789286876960993,0.22524752475247525
+8.364655188349833,0.2896039603960396
+9.940023499738674,0.31683168316831684
+11.515391811127515,0.349009900990099
+13.090760122516354,0.37623762376237624
+14.666128433905195,0.3886138613861386
+16.241496745294036,0.4183168316831683
+17.816865056682875,0.43316831683168316
+19.392233368071714,0.4430693069306931
+20.967601679460557,0.4430693069306931
+22.542969990849397,0.44554455445544555
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,0.40100250626566414
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,0.448019801980198
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Confidence Intervals" xaxis="run duration in time" yaxis="probability">
-					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">2.1768374890089035,0.009202705423403429
-3.605989349378247,0.07036236423302776
-5.03514120974759,0.13119395414317345
-6.464293070116934,0.19744541155232118
-7.893444930486277,0.2485361993888932
-9.32259679085562,0.29615931411520835
-10.751748651224965,0.34057495651948677
-12.180900511594308,0.36906112768708854
-13.61005237196365,0.3845216747442973
-15.039204232332994,0.40761516943621634
-16.468356092702336,0.4152878288920592
-17.89750795307168,0.430596397027087
-19.326659813441026,0.43823259820466126
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">2.063181942794472,0.009089329753605269
+3.638550254183312,0.10997946382168261
+5.213918565572152,0.20576814811904667
+6.789286876960993,0.26915668597823794
+8.364655188349833,0.33650172956769003
+9.940023499738674,0.36465669683085655
+11.515391811127515,0.3977022049527527
+13.090760122516354,0.4254825266976898
+14.666128433905195,0.43805739158089757
+16.241496745294036,0.4681075185296028
+17.816865056682875,0.48306551265763664
+19.392233368071714,0.49301309715773506
+20.967601679460557,0.49301309715773506
+22.542969990849397,0.4954969632605604
 					</series>
-					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">2.1768374890089035,0.0
-3.605989349378247,0.026952554752828567
-5.03514120974759,0.07043204280175423
-6.464293070116934,0.12351409793673963
-7.893444930486277,0.1669233346126291
-9.32259679085562,0.2088370432654023
-10.751748651224965,0.24898948764141848
-12.180900511594308,0.27522576076954197
-13.61005237196365,0.2896142981181979
-15.039204232332994,0.3112949426909331
-16.468356092702336,0.3185471141022992
-17.89750795307168,0.333088359188721
-19.326659813441026,0.34037713274602566
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">2.063181942794472,0.0
+3.638550254183312,0.054807052478846104
+5.213918565572152,0.13089725523812837
+6.789286876960993,0.18541624170507606
+8.364655188349833,0.24581969602970136
+9.940023499738674,0.2717149051273497
+11.515391811127515,0.30254825908190125
+13.090760122516354,0.32882016412493736
+14.666128433905195,0.3408147021874372
+16.241496745294036,0.3697315554901176
+17.816865056682875,0.3842572243749834
+19.392233368071714,0.3939654643115283
+20.967601679460557,0.3939654643115283
+22.542969990849397,0.3963955595765972
 					</series>
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">2.1768374890089035,0.0
-3.605989349378247,0.045112781954887216
-5.03514120974759,0.09774436090225563
-6.464293070116934,0.15789473684210525
-7.893444930486277,0.20551378446115287
-9.32259679085562,0.2506265664160401
-10.751748651224965,0.2932330827067669
-12.180900511594308,0.3208020050125313
-13.61005237196365,0.3358395989974937
-15.039204232332994,0.3583959899749373
-16.468356092702336,0.3659147869674185
-17.89750795307168,0.38095238095238093
-19.326659813441026,0.38847117794486213
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">2.063181942794472,0.0
+3.638550254183312,0.07920792079207921
+5.213918565572152,0.16584158415841585
+6.789286876960993,0.22524752475247525
+8.364655188349833,0.2896039603960396
+9.940023499738674,0.31683168316831684
+11.515391811127515,0.349009900990099
+13.090760122516354,0.37623762376237624
+14.666128433905195,0.3886138613861386
+16.241496745294036,0.4183168316831683
+17.816865056682875,0.43316831683168316
+19.392233368071714,0.4430693069306931
+20.967601679460557,0.4430693069306931
+22.542969990849397,0.44554455445544555
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,0.40100250626566414
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,0.448019801980198
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 				<plot title="Frequency Histogram" xaxis="run duration in time" yaxis="count">
-					<series title="count" type="b(1.429152)" color="0x0000ff" encoding="csv">2.1768374890089035,18.0
-3.605989349378247,21.0
-5.03514120974759,24.0
-6.464293070116934,19.0
-7.893444930486277,18.0
-9.32259679085562,17.0
-10.751748651224965,11.0
-12.180900511594308,6.0
-13.61005237196365,9.0
-15.039204232332994,3.0
-16.468356092702336,6.0
-17.89750795307168,3.0
-19.326659813441026,5.0
+					<series title="count" type="b(1.575368)" color="0x0000ff" encoding="csv">2.063181942794472,32.0
+3.638550254183312,35.0
+5.213918565572152,24.0
+6.789286876960993,26.0
+8.364655188349833,11.0
+9.940023499738674,13.0
+11.515391811127515,11.0
+13.090760122516354,5.0
+14.666128433905195,12.0
+16.241496745294036,6.0
+17.816865056682875,4.0
+19.392233368071714,0.0
+20.967601679460557,1.0
+22.542969990849397,1.0
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">8.633131078656685,0.0
-8.633131078656685,24.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">7.907478362320301,0.0
+7.907478362320301,35.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.4292, bucket count=13
-Runs: 399 in total, 160 (40.1%) displayed, 239 (59.9%) remaining
-Span of displayed sample: [2.177, 20.76]
-Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=1.5754, bucket count=14
+Runs: 404 in total, 181 (44.802%) displayed, 223 (55.198%) remaining
+Span of displayed sample: [2.063, 24.12]
+Mean estimate of displayed sample: 7.907 ± 0.6874 (95% CI)</comment>
 				</plot>
 			</result>
 		</query>
@@ -1220,63 +1221,694 @@ Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
   p1.Failed+p2.Failed*2+p3.Failed*3
 }</formula>
 			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-08-09 15:36:22 +0200">
+		</query>
+		<query>
+			<formula>simulate [&lt;=30] { 
+  p1.location+6*2, p2.location+6*1, p3.location+6*0
+}</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30; 10] { 
+  tasks[0]+6*5, tasks[1]+6*4, tasks[2]+6*3,
+  tasks[3]+6*2, tasks[4]+6*1, tasks[5]
+}</formula>
+			<comment/>
+			<option key="--diagnostic" value="1"/>
+			<result outcome="success" type="quality" timestamp="2025-08-12 14:53:18 +0200">
+				<option key="--diagnostic" value="1"/>
 				<plot title="Simulations (10)" xaxis="time" yaxis="value">
-					<series title="p1.Failed + p2.Failed * 2 + p3.Failed * 3" type="l" color="0xff0000" encoding="csv">0.0,0.0
-30.0,0.0
+					<series title="tasks[0] + 6 * 5" type="l" color="0xff0000" encoding="csv">0.0,30.0
+0.0,32.0
+4.344294680282474,32.0
+4.344294680282474,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff0909" encoding="csv">0.0,0.0
-4.004434728063643,0.0
-4.004434728063643,3.0
-4.004434728063643,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff0909" encoding="csv">0.0,30.0
+0.0,32.0
+5.340051800943911,32.0
+5.340051800943911,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff1212" encoding="csv">0.0,0.0
-7.7270635787628335,0.0
-7.7270635787628335,3.0
-7.7270635787628335,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff1212" encoding="csv">0.0,30.0
+0.0,32.0
+4.0237112934701145,32.0
+4.0237112934701145,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff1b1b" encoding="csv">0.0,0.0
-7.010841657430354,0.0
-7.010841657430354,3.0
-7.010841657430354,0.0
-19.40082802765486,0.0
-19.40082802765486,3.0
-19.40082802765486,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff1b1b" encoding="csv">0.0,30.0
+0.0,31.0
+2.382283982820809,31.0
+2.382283982820809,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff2424" encoding="csv">0.0,0.0
-21.3259767992422,0.0
-21.3259767992422,3.0
-21.3259767992422,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff2424" encoding="csv">0.0,30.0
+0.0,32.0
+4.805356285069138,32.0
+4.805356285069138,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff2d2d" encoding="csv">0.0,0.0
-5.313858621753753,0.0
-5.313858621753753,3.0
-5.313858621753753,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff2d2d" encoding="csv">0.0,30.0
+0.0,31.0
+2.633817579597235,31.0
+2.633817579597235,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff3636" encoding="csv">0.0,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff3636" encoding="csv">0.0,30.0
+0.0,31.0
+1.5350788342766464,31.0
+1.5350788342766464,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff3e3e" encoding="csv">0.0,0.0
-19.997787751841834,0.0
-19.997787751841834,3.0
-19.997787751841834,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff3e3e" encoding="csv">0.0,30.0
+0.0,32.0
+4.559969823807478,32.0
+4.559969823807478,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff4747" encoding="csv">0.0,0.0
-6.464865684974939,0.0
-6.464865684974939,3.0
-6.464865684974939,0.0
-16.0782637167722,0.0
-16.0782637167722,3.0
-16.0782637167722,0.0
-30.0,0.0
+					<series title="" type="l" color="0xff4747" encoding="csv">0.0,30.0
+0.0,32.0
+4.915588752366602,32.0
+4.915588752366602,33.0
+30.0,33.0
 					</series>
-					<series title="" type="l" color="0xff5050" encoding="csv">0.0,0.0
+					<series title="" type="l" color="0xff5050" encoding="csv">0.0,30.0
+0.0,31.0
+2.78094756603241,31.0
+2.78094756603241,33.0
+30.0,33.0
+					</series>
+					<series title="tasks[1] + 6 * 4" type="l" color="0xffff00" encoding="csv">0.0,24.0
+0.0,25.0
+2.844575878232718,25.0
+2.844575878232718,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff09" encoding="csv">0.0,24.0
+0.0,25.0
+3.9040249735116967,25.0
+3.9040249735116967,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff12" encoding="csv">0.0,24.0
+0.0,25.0
+2.6303152730688457,25.0
+2.6303152730688457,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff1b" encoding="csv">0.0,24.0
+0.0,26.0
+6.25884068524465,26.0
+6.25884068524465,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff24" encoding="csv">0.0,24.0
+0.0,25.0
+2.3093470353633165,25.0
+2.3093470353633165,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff2d" encoding="csv">0.0,24.0
+0.0,26.0
+7.213945564348251,26.0
+7.213945564348251,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff36" encoding="csv">0.0,24.0
+0.0,26.0
+6.614459894131869,26.0
+6.614459894131869,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff3e" encoding="csv">0.0,24.0
+0.0,25.0
+3.035531201399863,25.0
+3.035531201399863,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff47" encoding="csv">0.0,24.0
+0.0,25.0
+3.94583422318101,25.0
+3.94583422318101,27.0
+30.0,27.0
+					</series>
+					<series title="" type="l" color="0xffff50" encoding="csv">0.0,24.0
+0.0,26.0
+6.531570591339991,26.0
+6.531570591339991,27.0
+30.0,27.0
+					</series>
+					<series title="tasks[2] + 6 * 3" type="l" color="0x00ff00" encoding="csv">0.0,18.0
+4.344294680282474,18.0
+4.344294680282474,19.0
+7.38859255425632,19.0
+7.38859255425632,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x09ff09" encoding="csv">0.0,18.0
+5.340051800943911,18.0
+5.340051800943911,19.0
+8.124230812769383,19.0
+8.124230812769383,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x12ff12" encoding="csv">0.0,18.0
+4.0237112934701145,18.0
+4.0237112934701145,20.0
+11.05892322678119,20.0
+11.05892322678119,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x1bff1b" encoding="csv">0.0,18.0
+2.382283982820809,18.0
+2.382283982820809,19.0
+4.462570542935282,19.0
+4.462570542935282,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x24ff24" encoding="csv">0.0,18.0
+4.805356285069138,18.0
+4.805356285069138,19.0
+7.549295376986265,19.0
+7.549295376986265,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x2dff2d" encoding="csv">0.0,18.0
+2.633817579597235,18.0
+2.633817579597235,19.0
+4.7098556770943105,19.0
+4.7098556770943105,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x36ff36" encoding="csv">0.0,18.0
+1.5350788342766464,18.0
+1.5350788342766464,19.0
+4.680787107907236,19.0
+4.680787107907236,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x3eff3e" encoding="csv">0.0,18.0
+4.559969823807478,18.0
+4.559969823807478,20.0
+12.02056375471875,20.0
+12.02056375471875,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x47ff47" encoding="csv">0.0,18.0
+4.915588752366602,18.0
+4.915588752366602,20.0
+11.494296669960022,20.0
+11.494296669960022,21.0
+30.0,21.0
+					</series>
+					<series title="" type="l" color="0x50ff50" encoding="csv">0.0,18.0
+2.78094756603241,18.0
+2.78094756603241,19.0
+6.473693440668286,19.0
+6.473693440668286,21.0
+30.0,21.0
+					</series>
+					<series title="tasks[3] + 6 * 2" type="l" color="0x00ffff" encoding="csv">0.0,12.0
+4.344294680282474,12.0
+4.344294680282474,14.0
+9.062748147640377,14.0
+9.062748147640377,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x09ffff" encoding="csv">0.0,12.0
+5.340051800943911,12.0
+5.340051800943911,14.0
+9.37005968624726,14.0
+9.37005968624726,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x12ffff" encoding="csv">0.0,12.0
+4.0237112934701145,12.0
+4.0237112934701145,13.0
+6.190117078367621,13.0
+6.190117078367621,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x1bffff" encoding="csv">0.0,12.0
+6.25884068524465,12.0
+6.25884068524465,14.0
+10.403032002504915,14.0
+10.403032002504915,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x24ffff" encoding="csv">0.0,12.0
+4.805356285069138,12.0
+4.805356285069138,14.0
+10.089752052910626,14.0
+10.089752052910626,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x2dffff" encoding="csv">0.0,12.0
+7.213945564348251,12.0
+7.213945564348251,14.0
+12.31475093960762,14.0
+12.31475093960762,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x36ffff" encoding="csv">0.0,12.0
+6.614459894131869,12.0
+6.614459894131869,14.0
+11.85034925211221,14.0
+11.85034925211221,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x3effff" encoding="csv">0.0,12.0
+4.559969823807478,12.0
+4.559969823807478,13.0
+6.114748602733016,13.0
+6.114748602733016,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x47ffff" encoding="csv">0.0,12.0
+4.915588752366602,12.0
+4.915588752366602,13.0
+7.645655974280089,13.0
+7.645655974280089,15.0
+30.0,15.0
+					</series>
+					<series title="" type="l" color="0x50ffff" encoding="csv">0.0,12.0
+6.531570591339991,12.0
+6.531570591339991,14.0
+11.104364638058618,14.0
+11.104364638058618,15.0
+30.0,15.0
+					</series>
+					<series title="tasks[4] + 6 * 1" type="l" color="0x0000ff" encoding="csv">0.0,6.0
+7.38859255425632,6.0
+7.38859255425632,7.0
+10.612366832327098,7.0
+10.612366832327098,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x0909ff" encoding="csv">0.0,6.0
+8.124230812769383,6.0
+8.124230812769383,7.0
+12.076277043204755,7.0
+12.076277043204755,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x1212ff" encoding="csv">0.0,6.0
+11.05892322678119,6.0
+11.05892322678119,7.0
+13.79831864964217,7.0
+13.79831864964217,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x1b1bff" encoding="csv">0.0,6.0
+4.462570542935282,6.0
+4.462570542935282,7.0
+8.343600552063435,7.0
+8.343600552063435,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x2424ff" encoding="csv">0.0,6.0
+7.549295376986265,6.0
+7.549295376986265,7.0
+10.41481974465075,7.0
+10.41481974465075,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x2d2dff" encoding="csv">0.0,6.0
+4.7098556770943105,6.0
+4.7098556770943105,7.0
+8.093147494685121,7.0
+8.093147494685121,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x3636ff" encoding="csv">0.0,6.0
+4.680787107907236,6.0
+4.680787107907236,7.0
+8.373759853187948,7.0
+8.373759853187948,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x3e3eff" encoding="csv">0.0,6.0
+12.02056375471875,6.0
+12.02056375471875,7.0
+14.02841969113797,7.0
+14.02841969113797,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x4747ff" encoding="csv">0.0,6.0
+11.494296669960022,6.0
+11.494296669960022,7.0
+15.045109869446605,7.0
+15.045109869446605,9.0
+30.0,9.0
+					</series>
+					<series title="" type="l" color="0x5050ff" encoding="csv">0.0,6.0
+6.473693440668286,6.0
+6.473693440668286,7.0
+9.9328452735208,7.0
+9.9328452735208,9.0
+30.0,9.0
+					</series>
+					<series title="tasks[5]" type="l" color="0xff00ff" encoding="csv">0.0,0.0
+10.612366832327098,0.0
+10.612366832327098,2.0
+16.38847074424848,2.0
+16.38847074424848,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff09ff" encoding="csv">0.0,0.0
+12.076277043204755,0.0
+12.076277043204755,2.0
+16.136835268698633,2.0
+16.136835268698633,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff12ff" encoding="csv">0.0,0.0
+13.79831864964217,0.0
+13.79831864964217,1.0
+16.181203422602266,1.0
+16.181203422602266,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff1bff" encoding="csv">0.0,0.0
+10.403032002504915,0.0
+10.403032002504915,1.0
+12.442334638442844,1.0
+12.442334638442844,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff24ff" encoding="csv">0.0,0.0
+10.41481974465075,0.0
+10.41481974465075,1.0
+12.573417904090611,1.0
+12.573417904090611,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff2dff" encoding="csv">0.0,0.0
+12.31475093960762,0.0
+12.31475093960762,1.0
+13.493498452939093,1.0
+13.493498452939093,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff36ff" encoding="csv">0.0,0.0
+11.85034925211221,0.0
+11.85034925211221,2.0
+17.136366442311555,2.0
+17.136366442311555,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff3eff" encoding="csv">0.0,0.0
+14.02841969113797,0.0
+14.02841969113797,1.0
+16.80887777497992,1.0
+16.80887777497992,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff47ff" encoding="csv">0.0,0.0
+15.045109869446605,0.0
+15.045109869446605,1.0
+16.568208439275622,1.0
+16.568208439275622,3.0
+30.0,3.0
+					</series>
+					<series title="" type="l" color="0xff50ff" encoding="csv">0.0,0.0
+11.104364638058618,0.0
+11.104364638058618,2.0
+16.725236018495785,2.0
+16.725236018495785,3.0
+30.0,3.0
+					</series>
+					<comment/>
+				</plot>
+			</result>
+		</query>
+		<query>
+			<formula/>
+			<comment/>
+		</query>
+		<query>
+			<formula>// on another file for stratego</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>strategy scheduler = minE(steps) [&lt;=100]: &lt;&gt; scheduler.END</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-08-11 16:50:42 +0200">
+			</result>
+		</query>
+		<query>
+			<formula>E[&lt;=100; 500] (max: tracker.max_time) under scheduler</formula>
+			<comment/>
+			<result outcome="success" type="quantity" value="13.1983 ± 0.0990736 (95% CI)" timestamp="2025-08-11 16:50:42 +0200">
+				<details>13.1983 ± 0.0990736 (95% CI)</details>
+				<plot title="Probability Density Distribution" xaxis="max: tracker.max_time" yaxis="probability density">
+					<series title="density" type="b(0.277764)" color="0x0000ff" encoding="csv">9.867320150970594,0.0072003546352425035
+10.14508424750702,0.0
+10.422848344043445,0.02160106390572751
+10.70061244057987,0.04320212781145502
+10.978376537116297,0.05760283708194003
+11.256140633652723,0.11520567416388006
+11.533904730189148,0.14400709270485007
+11.811668826725574,0.1872092205163051
+12.089432923262,0.3672180863973677
+12.367197019798425,0.27361347613921516
+12.644961116334851,0.2592127668687301
+12.922725212871278,0.3672180863973677
+13.200489309407704,0.3024148946801852
+13.478253405944129,0.28801418540970014
+13.756017502480555,0.29521454004494263
+14.033781599016981,0.2304113483277601
+14.311545695553406,0.1800088658810626
+14.589309792089832,0.1800088658810626
+14.867073888626258,0.15840780197533508
+15.144837985162685,0.04320212781145502
+15.422602081699111,0.050402482446697525
+15.700366178235535,0.02160106390572751
+15.978130274771962,0.0072003546352425035
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,0.3672180863973677
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Probability Distribution" xaxis="max: tracker.max_time" yaxis="probability">
+					<series title="probability" type="b(0.277764)" color="0x0000ff" encoding="csv">9.867320150970594,0.002
+10.14508424750702,0.0
+10.422848344043445,0.006
+10.70061244057987,0.012
+10.978376537116297,0.016
+11.256140633652723,0.032
+11.533904730189148,0.04
+11.811668826725574,0.052
+12.089432923262,0.102
+12.367197019798425,0.076
+12.644961116334851,0.072
+12.922725212871278,0.102
+13.200489309407704,0.084
+13.478253405944129,0.08
+13.756017502480555,0.082
+14.033781599016981,0.064
+14.311545695553406,0.05
+14.589309792089832,0.05
+14.867073888626258,0.044
+15.144837985162685,0.012
+15.422602081699111,0.014
+15.700366178235535,0.006
+15.978130274771962,0.002
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,0.102
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Cumulative Probability Distribution" xaxis="max: tracker.max_time" yaxis="probability">
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">9.867320150970594,0.0
+10.14508424750702,0.002
+10.422848344043445,0.002
+10.70061244057987,0.008
+10.978376537116297,0.02
+11.256140633652723,0.036
+11.533904730189148,0.068
+11.811668826725574,0.108
+12.089432923262,0.16
+12.367197019798425,0.262
+12.644961116334851,0.338
+12.922725212871278,0.41
+13.200489309407704,0.512
+13.478253405944129,0.596
+13.756017502480555,0.676
+14.033781599016981,0.758
+14.311545695553406,0.822
+14.589309792089832,0.872
+14.867073888626258,0.922
+15.144837985162685,0.966
+15.422602081699111,0.978
+15.700366178235535,0.992
+15.978130274771962,0.998
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,1.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Cumulative Probability Confidence Intervals" xaxis="max: tracker.max_time" yaxis="probability">
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">9.867320150970594,0.007350610051907787
+10.14508424750702,0.011092476898968789
+10.422848344043445,0.011092476898968789
+10.70061244057987,0.02035563259374393
+10.978376537116297,0.03647240829220974
+11.256140633652723,0.05630017620179107
+11.533904730189148,0.09372964680737077
+11.811668826725574,0.1385603684689376
+12.089432923262,0.1951280222797172
+12.367197019798425,0.3028786160691025
+12.644961116334851,0.38132686940315613
+12.922725212871278,0.4545374427332022
+13.200489309407704,0.5566305370668987
+13.478253405944129,0.6393321716507363
+13.756017502480555,0.7168755832823713
+14.033781599016981,0.7949210924842206
+14.311545695553406,0.8545411932400965
+14.589309792089832,0.9000116496324111
+14.867073888626258,0.9439488262244397
+15.144837985162685,0.9800713999537937
+15.422602081699111,0.9889677236387425
+15.700366178235535,0.9978160918916578
+15.978130274771962,0.9999493656659926
+					</series>
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">9.867320150970594,0.0
+10.14508424750702,5.0634334007415215E-5
+10.422848344043445,5.0634334007415215E-5
+10.70061244057987,0.0021839081083421838
+10.978376537116297,0.009631429586433348
+11.256140633652723,0.02147285658609329
+11.533904730189148,0.04754824663265489
+11.811668826725574,0.08218039163399792
+12.089432923262,0.1289558551042261
+12.367197019798425,0.22396194545212786
+12.644961116334851,0.2966022363653792
+12.922725212871278,0.3665330502538299
+13.200489309407704,0.46722679694181696
+13.478253405944129,0.5515258925686294
+13.756017502480555,0.6330279213981824
+14.033781599016981,0.7179970014207515
+14.311545695553406,0.7855972579914288
+14.589309792089832,0.8395036090483406
+14.867073888626258,0.8949122735699343
+15.144837985162685,0.9461196492639231
+15.422602081699111,0.9609774491551912
+15.700366178235535,0.979644367406256
+15.978130274771962,0.9889075231010312
+					</series>
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">9.867320150970594,0.0
+10.14508424750702,0.002
+10.422848344043445,0.002
+10.70061244057987,0.008
+10.978376537116297,0.02
+11.256140633652723,0.036
+11.533904730189148,0.068
+11.811668826725574,0.108
+12.089432923262,0.16
+12.367197019798425,0.262
+12.644961116334851,0.338
+12.922725212871278,0.41
+13.200489309407704,0.512
+13.478253405944129,0.596
+13.756017502480555,0.676
+14.033781599016981,0.758
+14.311545695553406,0.822
+14.589309792089832,0.872
+14.867073888626258,0.922
+15.144837985162685,0.966
+15.422602081699111,0.978
+15.700366178235535,0.992
+15.978130274771962,0.998
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,1.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+				<plot title="Frequency Histogram" xaxis="max: tracker.max_time" yaxis="count">
+					<series title="count" type="b(0.277764)" color="0x0000ff" encoding="csv">9.867320150970594,1.0
+10.14508424750702,0.0
+10.422848344043445,3.0
+10.70061244057987,6.0
+10.978376537116297,8.0
+11.256140633652723,16.0
+11.533904730189148,20.0
+11.811668826725574,26.0
+12.089432923262,51.0
+12.367197019798425,38.0
+12.644961116334851,36.0
+12.922725212871278,51.0
+13.200489309407704,42.0
+13.478253405944129,40.0
+13.756017502480555,41.0
+14.033781599016981,32.0
+14.311545695553406,25.0
+14.589309792089832,25.0
+14.867073888626258,22.0
+15.144837985162685,6.0
+15.422602081699111,7.0
+15.700366178235535,3.0
+15.978130274771962,1.0
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">13.198273372658019,0.0
+13.198273372658019,51.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=0.27776, bucket count=23
+Runs: 500 in total, 500 (100%) displayed, 0 (0%) remaining
+Span of displayed sample: [9.8673, 16.256]
+Mean estimate of displayed sample: 13.198 ± 0.099074 (95% CI)</comment>
+				</plot>
+			</result>
+		</query>
+		<query>
+			<formula>simulate [&lt;=30] { 
+  p1.location+6*1, p2.location+6*0
+}</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-08-11 16:50:42 +0200">
+				<plot title="Simulations (1)" xaxis="time" yaxis="value">
+					<series title="p1.location + 6 * 1" type="l" color="0xff0000" encoding="csv">0.0,7.0
+0.0,9.0
+2.794092896394432,9.0
+2.794092896394432,7.0
+4.011503217741847,7.0
+4.011503217741847,9.0
+7.011091306339949,9.0
+7.011091306339949,7.0
+7.011091306339949,9.0
+9.430317919701338,9.0
+9.430317919701338,7.0
+14.092618710361421,7.0
+14.092618710361421,6.0
+30.0,6.0
+					</series>
+					<series title="p2.location + 6 * 0" type="l" color="0x00ffff" encoding="csv">0.0,1.0
+0.0,2.0
+4.011503217741847,2.0
+4.011503217741847,1.0
+4.011503217741847,2.0
+8.980975723825395,2.0
+8.980975723825395,1.0
+9.430317919701338,1.0
+9.430317919701338,2.0
+14.092618710361421,2.0
+14.092618710361421,0.0
 30.0,0.0
 					</series>
 					<comment/>
@@ -1285,491 +1917,51 @@ Mean estimate of displayed sample: 8.633 ± 0.7114 (95% CI)</comment>
 		</query>
 		<query>
 			<formula>simulate [&lt;=30] { 
-  p1.location+6*2, p2.location+6*1, p3.location+6*0
-}</formula>
-			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-08-09 15:36:22 +0200">
-				<plot title="Simulations (1)" xaxis="time" yaxis="value">
-					<series title="p1.location + 6 * 2" type="l" color="0xff0000" encoding="csv">0.0,13.0
-5.990629193832414,13.0
-5.990629193832414,15.0
-9.855427572775584,15.0
-9.855427572775584,13.0
-22.99138509835298,13.0
-22.99138509835298,12.0
-30.0,12.0
-					</series>
-					<series title="p2.location + 6 * 1" type="l" color="0x00ff00" encoding="csv">0.0,7.0
-0.0,8.0
-5.990629193832414,8.0
-5.990629193832414,7.0
-9.855427572775584,7.0
-9.855427572775584,9.0
-15.8578730288818,9.0
-15.8578730288818,7.0
-18.310127513755063,7.0
-18.310127513755063,8.0
-22.99138509835298,8.0
-22.99138509835298,6.0
-30.0,6.0
-					</series>
-					<series title="p3.location + 6 * 0" type="l" color="0x0000ff" encoding="csv">0.0,1.0
-0.0,3.0
-4.802187289111316,3.0
-4.802187289111316,1.0
-5.990629193832414,1.0
-5.990629193832414,2.0
-9.713243196712124,2.0
-9.713243196712124,4.0
-9.713243196712124,1.0
-9.713243196712124,2.0
-13.338253919028926,2.0
-13.338253919028926,1.0
-15.8578730288818,1.0
-15.8578730288818,2.0
-18.310127513755063,2.0
-18.310127513755063,4.0
-18.310127513755063,1.0
-22.99138509835298,1.0
-22.99138509835298,0.0
-30.0,0.0
-					</series>
-					<comment/>
-				</plot>
-			</result>
-		</query>
-		<query>
-			<formula>simulate [&lt;=30; 10] { 
   tasks[0]+6*5, tasks[1]+6*4, tasks[2]+6*3,
   tasks[3]+6*2, tasks[4]+6*1, tasks[5]
 }</formula>
 			<comment/>
-			<result outcome="success" type="quality" timestamp="2025-08-09 15:36:22 +0200">
-				<plot title="Simulations (10)" xaxis="time" yaxis="value">
+			<result outcome="success" type="quality" timestamp="2025-08-11 16:50:42 +0200">
+				<plot title="Simulations (1)" xaxis="time" yaxis="value">
 					<series title="tasks[0] + 6 * 5" type="l" color="0xff0000" encoding="csv">0.0,30.0
 0.0,31.0
-2.6036464767530565,31.0
-2.6036464767530565,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff0909" encoding="csv">0.0,30.0
-0.0,31.0
-1.9673258885741236,31.0
-1.9673258885741236,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff1212" encoding="csv">0.0,30.0
-0.0,33.0
-3.5032818112522373,33.0
-3.5032818112522373,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff1b1b" encoding="csv">0.0,30.0
-0.0,31.0
-2.666588882915676,31.0
-2.666588882915676,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff2424" encoding="csv">0.0,30.0
-0.0,31.0
-2.3314777077175677,31.0
-2.3314777077175677,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff2d2d" encoding="csv">0.0,30.0
-0.0,32.0
-5.49050238842195,32.0
-5.49050238842195,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff3636" encoding="csv">0.0,30.0
-0.0,31.0
-1.0486319134943187,31.0
-1.0486319134943187,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff3e3e" encoding="csv">0.0,30.0
-0.0,31.0
-2.291590621229261,31.0
-2.291590621229261,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff4747" encoding="csv">0.0,30.0
-0.0,31.0
-2.075052292086184,31.0
-2.075052292086184,34.0
-30.0,34.0
-					</series>
-					<series title="" type="l" color="0xff5050" encoding="csv">0.0,30.0
-0.0,32.0
-5.114021039567888,32.0
-5.114021039567888,34.0
-30.0,34.0
+2.463982612360269,31.0
+2.463982612360269,33.0
+30.0,33.0
 					</series>
 					<series title="tasks[1] + 6 * 4" type="l" color="0xffff00" encoding="csv">0.0,24.0
-0.0,27.0
-5.271862736903131,27.0
-5.271862736903131,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff09" encoding="csv">0.0,24.0
 0.0,26.0
-6.195214169565588,26.0
-6.195214169565588,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff12" encoding="csv">0.0,24.0
-0.0,26.0
-7.197502319235355,26.0
-7.197502319235355,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff1b" encoding="csv">0.0,24.0
-0.0,26.0
-6.979723928496242,26.0
-6.979723928496242,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff24" encoding="csv">0.0,24.0
-0.0,26.0
-6.43823822321397,26.0
-6.43823822321397,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff2d" encoding="csv">0.0,24.0
-0.0,27.0
-4.445955236442387,27.0
-4.445955236442387,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff36" encoding="csv">0.0,24.0
-0.0,26.0
-6.546161376871169,26.0
-6.546161376871169,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff3e" encoding="csv">0.0,24.0
-0.0,27.0
-4.397727388422936,27.0
-4.397727388422936,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff47" encoding="csv">0.0,24.0
-0.0,27.0
-5.524459556676447,27.0
-5.524459556676447,28.0
-30.0,28.0
-					</series>
-					<series title="" type="l" color="0xffff50" encoding="csv">0.0,24.0
-0.0,25.0
-2.413842294830829,25.0
-2.413842294830829,28.0
-30.0,28.0
+6.264453970830228,26.0
+6.264453970830228,27.0
+30.0,27.0
 					</series>
 					<series title="tasks[2] + 6 * 3" type="l" color="0x00ff00" encoding="csv">0.0,18.0
-2.6036464767530565,18.0
-2.6036464767530565,20.0
-10.486626455560327,20.0
-10.486626455560327,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x09ff09" encoding="csv">0.0,18.0
-1.9673258885741236,18.0
-1.9673258885741236,21.0
-7.9021902632550205,21.0
-7.9021902632550205,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x12ff12" encoding="csv">0.0,18.0
-3.5032818112522373,18.0
-3.5032818112522373,19.0
-5.798919845838101,19.0
-5.798919845838101,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x1bff1b" encoding="csv">0.0,18.0
-2.666588882915676,18.0
-2.666588882915676,21.0
-8.177713397565942,21.0
-8.177713397565942,18.0
-8.177713397565942,21.0
-13.009552359256606,21.0
-13.009552359256606,18.0
-13.009552359256606,21.0
-18.63689543414087,21.0
-18.63689543414087,18.0
-18.63689543414087,19.0
-21.77619595700101,19.0
-21.77619595700101,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x24ff24" encoding="csv">0.0,18.0
-2.3314777077175677,18.0
-2.3314777077175677,21.0
-6.424838475883007,21.0
-6.424838475883007,18.0
-6.424838475883007,19.0
-9.632980679161847,19.0
-9.632980679161847,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x2dff2d" encoding="csv">0.0,18.0
-5.49050238842195,18.0
-5.49050238842195,20.0
-12.114149807226417,20.0
-12.114149807226417,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x36ff36" encoding="csv">0.0,18.0
-1.0486319134943187,18.0
-1.0486319134943187,19.0
-3.3400455499067903,19.0
-3.3400455499067903,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x3eff3e" encoding="csv">0.0,18.0
-2.291590621229261,18.0
-2.291590621229261,20.0
-9.874449382663723,20.0
-9.874449382663723,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x47ff47" encoding="csv">0.0,18.0
-2.075052292086184,18.0
-2.075052292086184,20.0
-8.275009907782078,20.0
-8.275009907782078,22.0
-30.0,22.0
-					</series>
-					<series title="" type="l" color="0x50ff50" encoding="csv">0.0,18.0
-5.114021039567888,18.0
-5.114021039567888,19.0
-7.225923377554864,19.0
-7.225923377554864,22.0
-30.0,22.0
+2.463982612360269,18.0
+2.463982612360269,19.0
+6.24882410792634,19.0
+6.24882410792634,21.0
+30.0,21.0
 					</series>
 					<series title="tasks[3] + 6 * 2" type="l" color="0x00ffff" encoding="csv">0.0,12.0
-5.271862736903131,12.0
-5.271862736903131,15.0
-8.518147709779441,15.0
-8.518147709779441,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x09ffff" encoding="csv">0.0,12.0
-6.195214169565588,12.0
-6.195214169565588,14.0
-11.379123629604125,14.0
-11.379123629604125,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x12ffff" encoding="csv">0.0,12.0
-7.197502319235355,12.0
-7.197502319235355,14.0
-11.322979230899364,14.0
-11.322979230899364,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x1bffff" encoding="csv">0.0,12.0
-6.979723928496242,12.0
-6.979723928496242,14.0
-11.580565113108605,14.0
-11.580565113108605,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x24ffff" encoding="csv">0.0,12.0
-6.43823822321397,12.0
-6.43823822321397,14.0
-11.86784937199232,14.0
-11.86784937199232,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x2dffff" encoding="csv">0.0,12.0
-5.49050238842195,12.0
-5.49050238842195,13.0
-7.1844220307846935,13.0
-7.1844220307846935,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x36ffff" encoding="csv">0.0,12.0
-6.546161376871169,12.0
-6.546161376871169,14.0
-11.032491196878254,14.0
-11.032491196878254,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x3effff" encoding="csv">0.0,12.0
-4.397727388422936,12.0
-4.397727388422936,15.0
-7.558204844594002,15.0
-7.558204844594002,12.0
-7.558204844594002,13.0
-9.044202357530594,13.0
-9.044202357530594,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x47ffff" encoding="csv">0.0,12.0
-5.524459556676447,12.0
-5.524459556676447,15.0
-8.562633645311378,15.0
-8.562633645311378,12.0
-8.562633645311378,13.0
-9.8205329906758,13.0
-9.8205329906758,16.0
-30.0,16.0
-					</series>
-					<series title="" type="l" color="0x50ffff" encoding="csv">0.0,12.0
-5.114021039567888,12.0
-5.114021039567888,14.0
-10.863229716196656,14.0
-10.863229716196656,16.0
-30.0,16.0
+6.264453970830228,12.0
+6.264453970830228,14.0
+11.919425867966648,14.0
+11.919425867966648,15.0
+30.0,15.0
 					</series>
 					<series title="tasks[4] + 6 * 1" type="l" color="0x0000ff" encoding="csv">0.0,6.0
-10.486626455560327,6.0
-10.486626455560327,7.0
-12.76654771855101,7.0
-12.76654771855101,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x0909ff" encoding="csv">0.0,6.0
-7.9021902632550205,6.0
-7.9021902632550205,7.0
-10.485731580166599,7.0
-10.485731580166599,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x1212ff" encoding="csv">0.0,6.0
-5.798919845838101,6.0
-5.798919845838101,9.0
-10.21237411070615,9.0
-10.21237411070615,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x1b1bff" encoding="csv">0.0,6.0
-21.77619595700101,6.0
-21.77619595700101,7.0
-25.328383497569423,7.0
-25.328383497569423,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x2424ff" encoding="csv">0.0,6.0
-9.632980679161847,6.0
-9.632980679161847,7.0
-12.855849158571496,7.0
-12.855849158571496,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x2d2dff" encoding="csv">0.0,6.0
-12.114149807226417,6.0
-12.114149807226417,8.0
-19.926833744366228,8.0
-19.926833744366228,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x3636ff" encoding="csv">0.0,6.0
-3.3400455499067903,6.0
-3.3400455499067903,7.0
-7.126810614365054,7.0
-7.126810614365054,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x3e3eff" encoding="csv">0.0,6.0
-9.874449382663723,6.0
-9.874449382663723,9.0
-14.978660356846657,9.0
-14.978660356846657,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x4747ff" encoding="csv">0.0,6.0
-8.275009907782078,6.0
-8.275009907782078,8.0
-16.017441230360422,8.0
-16.017441230360422,10.0
-30.0,10.0
-					</series>
-					<series title="" type="l" color="0x5050ff" encoding="csv">0.0,6.0
-7.225923377554864,6.0
-7.225923377554864,9.0
-11.951203123666346,9.0
-11.951203123666346,6.0
-11.951203123666346,7.0
-14.94838307891041,7.0
-14.94838307891041,10.0
-30.0,10.0
+6.24882410792634,6.0
+6.24882410792634,7.0
+8.736125395167619,7.0
+8.736125395167619,9.0
+30.0,9.0
 					</series>
 					<series title="tasks[5]" type="l" color="0xff00ff" encoding="csv">0.0,0.0
-12.76654771855101,0.0
-12.76654771855101,1.0
-15.024065814446658,1.0
-15.024065814446658,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff09ff" encoding="csv">0.0,0.0
-11.379123629604125,0.0
-11.379123629604125,1.0
-13.25330251275807,1.0
-13.25330251275807,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff12ff" encoding="csv">0.0,0.0
-11.322979230899364,0.0
-11.322979230899364,3.0
-13.62729588476941,3.0
-13.62729588476941,0.0
-13.62729588476941,2.0
-19.126745681278408,2.0
-19.126745681278408,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff1bff" encoding="csv">0.0,0.0
-25.328383497569423,0.0
-25.328383497569423,2.0
-30.0,2.0
-					</series>
-					<series title="" type="l" color="0xff24ff" encoding="csv">0.0,0.0
-12.855849158571496,0.0
-12.855849158571496,2.0
-18.468259023589475,2.0
-18.468259023589475,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff2dff" encoding="csv">0.0,0.0
-19.926833744366228,0.0
-19.926833744366228,3.0
-23.327114451882004,3.0
-23.327114451882004,0.0
-23.327114451882004,2.0
-28.811246779952704,2.0
-28.811246779952704,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff36ff" encoding="csv">0.0,0.0
-11.032491196878254,0.0
-11.032491196878254,2.0
-16.882216090802103,2.0
-16.882216090802103,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff3eff" encoding="csv">0.0,0.0
-14.978660356846657,0.0
-14.978660356846657,1.0
-17.08435597283488,1.0
-17.08435597283488,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff47ff" encoding="csv">0.0,0.0
-16.017441230360422,0.0
-16.017441230360422,2.0
-20.47795185633004,2.0
-20.47795185633004,4.0
-30.0,4.0
-					</series>
-					<series title="" type="l" color="0xff50ff" encoding="csv">0.0,0.0
-14.94838307891041,0.0
-14.94838307891041,1.0
-17.23635397804901,1.0
-17.23635397804901,4.0
-30.0,4.0
+11.919425867966648,0.0
+11.919425867966648,2.0
+17.336769462100502,2.0
+17.336769462100502,3.0
+30.0,3.0
 					</series>
 					<comment/>
 				</plot>
