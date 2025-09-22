@@ -16,6 +16,7 @@ ENV PATH="/home/uppaal/uppaal-5.0.0-linux64/bin:$PATH"
 
 WORKDIR /home
 COPY seminars /home/seminars
+COPY case-study /home/case-study
 
 EXPOSE 2350
 CMD ["bash"]

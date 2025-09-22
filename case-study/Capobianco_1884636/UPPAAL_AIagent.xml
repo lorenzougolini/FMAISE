@@ -1,0 +1,828 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.6//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_6.dtd'>
+<nta>
+	<declaration>// Place global declarations here.
+int max_llm_proc = 2;
+int current_llm_proc = 0;
+
+int max_cpu_proc = 2;
+int current_cpu_proc = 0;
+int free_core[2]= {true, true};
+
+int art_tot = 7;
+int art_current = 0;
+
+int idle_writer = 2;
+
+bool idle_pub[2] = {true,true};
+bool writer_init[2] = {false,false };  
+
+broadcast chan create_writing_proc;
+broadcast chan end_writing_proc;
+
+broadcast chan create_publish_proc;
+
+
+/* PROB_START */
+/* Queste righe verranno sovrascritte dallo script: test */
+double prob_p[6] = {1,1,1,1,1,1};
+double prob_n[6] = {0.1,0.1,0.1,0.1,0.1,0.1}; 
+const double prob_pp   = 1;
+const double prob_nn   = 0.1;
+/* PROB_END */
+
+
+
+</declaration>
+	<template>
+		<name>test</name>
+		<declaration>double x=0;</declaration>
+		<location id="id0" x="-102" y="93">
+			<name x="-76" y="76">loc_1</name>
+		</location>
+		<location id="id1" x="85" y="-93">
+			<name x="110" y="-110">loc_2</name>
+		</location>
+		<location id="id2" x="-280" y="-170">
+			<name x="-348" y="-187">start</name>
+		</location>
+		<init ref="id2"/>
+	</template>
+	<template>
+		<name x="5" y="5">file_reader</name>
+		<declaration>
+</declaration>
+		<location id="id3" x="-416" y="-340">
+			<name x="-535" y="-349">reading_file</name>
+			<label kind="exponentialrate" x="-399" y="-348">1</label>
+		</location>
+		<location id="id4" x="-416" y="-102">
+			<name x="-569" y="-111">creating_process</name>
+			<label kind="exponentialrate" x="-399" y="-110">1</label>
+		</location>
+		<location id="id5" x="-127" y="-187">
+			<name x="-101" y="-204">args_finished</name>
+			<label kind="exponentialrate" x="-127" y="-170">1</label>
+		</location>
+		<location id="id6" x="-416" y="85">
+			<name x="-391" y="59">waiting_for_process</name>
+			<label kind="exponentialrate" x="-442" y="68">1</label>
+		</location>
+		<location id="id7" x="-416" y="-408">
+			<name x="-476" y="-416">idle</name>
+			<label kind="exponentialrate" x="-399" y="-416">1</label>
+		</location>
+		<init ref="id7"/>
+		<transition id="id8">
+			<source ref="id6"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-144" y="85">art_current &gt;= art_tot</label>
+			<nail x="34" y="85"/>
+			<nail x="34" y="-153"/>
+		</transition>
+		<transition id="id9">
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<nail x="-153" y="-221"/>
+			<nail x="-93" y="-221"/>
+		</transition>
+		<transition id="id10">
+			<source ref="id6"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-357" y="0">current_cpu_proc &lt; max_cpu_proc &amp;&amp;
+idle_writer &gt; 0</label>
+			<label kind="synchronisation" x="-348" y="-25">create_writing_proc!</label>
+			<nail x="-357" y="-17"/>
+		</transition>
+		<transition id="id11">
+			<source ref="id5"/>
+			<target ref="id5"/>
+			<label kind="synchronisation" x="-161" y="-136">end_writing_proc?</label>
+			<nail x="-93" y="-145"/>
+			<nail x="-161" y="-145"/>
+		</transition>
+		<transition id="id12">
+			<source ref="id6"/>
+			<target ref="id6"/>
+			<label kind="synchronisation" x="-484" y="153">end_writing_proc?</label>
+			<nail x="-374" y="136"/>
+			<nail x="-459" y="136"/>
+		</transition>
+		<transition id="id13">
+			<source ref="id4"/>
+			<target ref="id6"/>
+			<label kind="guard" x="-748" y="-42">art_current &lt; art_tot &amp;&amp;
+(current_cpu_proc &gt;= max_cpu_proc ||
+current_llm_proc &gt;= max_llm_proc)</label>
+		</transition>
+		<transition id="id14">
+			<source ref="id7"/>
+			<target ref="id3"/>
+		</transition>
+		<transition id="id15">
+			<source ref="id4"/>
+			<target ref="id5"/>
+			<label kind="guard" x="-357" y="-221">art_current &gt;= art_tot</label>
+			<nail x="-374" y="-187"/>
+		</transition>
+		<transition id="id16">
+			<source ref="id3"/>
+			<target ref="id4"/>
+			<label kind="guard" x="-680" y="-238">art_current &lt; art_tot &amp;&amp; 
+current_cpu_proc &lt; max_cpu_proc</label>
+			<label kind="synchronisation" x="-612" y="-272">create_writing_proc!</label>
+		</transition>
+	</template>
+	<template>
+		<name>generator</name>
+		<parameter>int art, double &amp;prob_p[6], double &amp;prob_n[6]</parameter>
+		<declaration>bool cpu = false;
+bool llm = false;
+
+int retry = 0;</declaration>
+		<location id="id17" x="-722" y="-578">
+			<name x="-842" y="-595">ricerca_news</name>
+			<label kind="exponentialrate" x="-714" y="-603">1</label>
+		</location>
+		<location id="id18" x="-569" y="-526">
+			<name x="-688" y="-543">ranking_news</name>
+			<label kind="exponentialrate" x="-561" y="-552">1</label>
+		</location>
+		<location id="id19" x="-722" y="-382">
+			<name x="-680" y="-391">alternative_sources_news</name>
+			<label kind="exponentialrate" x="-705" y="-408">0.5</label>
+		</location>
+		<location id="id20" x="-722" y="-306">
+			<name x="-671" y="-323">check_news_with_file_arg</name>
+			<label kind="exponentialrate" x="-705" y="-314">0.5</label>
+		</location>
+		<location id="id21" x="-458" y="-526">
+			<name x="-416" y="-535">top_rank_news_choosed</name>
+			<label kind="exponentialrate" x="-476" y="-561">0.5</label>
+		</location>
+		<location id="id22" x="-799" y="-239">
+			<name x="-756" y="-247">check_news_correct_relation</name>
+			<label kind="exponentialrate" x="-790" y="-229">0.2</label>
+		</location>
+		<location id="id23" x="-1011" y="-153">
+			<name x="-985" y="-170">create_titles</name>
+			<label kind="exponentialrate" x="-994" y="-153">1</label>
+		</location>
+		<location id="id24" x="-1011" y="-68">
+			<name x="-985" y="-85">check_titles</name>
+			<label kind="exponentialrate" x="-994" y="-68">0.5</label>
+		</location>
+		<location id="id25" x="-1096" y="17">
+			<name x="-1249" y="0">create_article</name>
+			<label kind="exponentialrate" x="-1113" y="34">0.2</label>
+		</location>
+		<location id="id26" x="-722" y="-663">
+			<name x="-739" y="-705">idle</name>
+			<label kind="exponentialrate" x="-714" y="-654">1</label>
+		</location>
+		<location id="id27" x="-918" y="135">
+			<name x="-969" y="161">check_article</name>
+			<label kind="exponentialrate" x="-969" y="127">0.1</label>
+		</location>
+		<location id="id28" x="-782" y="16">
+			<name x="-850" y="-35">create_prompt_img</name>
+			<label kind="exponentialrate" x="-765" y="-8">1</label>
+		</location>
+		<location id="id29" x="-629" y="16">
+			<name x="-654" y="-34">generate_img</name>
+			<label kind="exponentialrate" x="-629" y="-17">0.05</label>
+		</location>
+		<location id="id30" x="-459" y="17">
+			<name x="-510" y="-34">article_ready</name>
+			<label kind="exponentialrate" x="-467" y="-17">1</label>
+		</location>
+		<location id="id31" x="-178" y="17">
+			<name x="-221" y="-34">publishing</name>
+			<urgent/>
+		</location>
+		<location id="id32" x="-459" y="-433">
+			<name x="-433" y="-425">check_choosen_arg</name>
+			<label kind="exponentialrate" x="-501" y="-459">0.5</label>
+		</location>
+		<location id="id33" x="17" y="-272">
+			<name x="-16" y="-314">shutdown</name>
+			<label kind="exponentialrate" x="-68" y="-280">0.000001</label>
+		</location>
+		<branchpoint id="id34" x="-722" y="-433"/>
+		<branchpoint id="id35" x="-629" y="127"/>
+		<branchpoint id="id36" x="-918" y="17"/>
+		<branchpoint id="id37" x="-1096" y="-68"/>
+		<branchpoint id="id38" x="-1011" y="-238"/>
+		<branchpoint id="id39" x="-799" y="-306"/>
+		<init ref="id26"/>
+		<transition id="id40">
+			<source ref="id33"/>
+			<target ref="id33"/>
+			<nail x="51" y="-289"/>
+			<nail x="51" y="-255"/>
+		</transition>
+		<transition id="id41">
+			<source ref="id31"/>
+			<target ref="id33"/>
+			<label kind="guard" x="25" y="-110">idle_writer &gt;= (art_tot - art_current)</label>
+			<label kind="synchronisation" x="25" y="-136">end_writing_proc!</label>
+			<nail x="-161" y="34"/>
+			<nail x="17" y="34"/>
+		</transition>
+		<transition id="id42">
+			<source ref="id26"/>
+			<target ref="id17"/>
+			<label kind="guard" x="-688" y="-637">current_cpu_proc &lt; max_cpu_proc &amp;&amp;
+free_core[art-1] == true</label>
+			<label kind="synchronisation" x="-688" y="-654">create_writing_proc?</label>
+			<label kind="assignment" x="-1079" y="-680">current_cpu_proc = current_cpu_proc + 1,
+art_current = art_current + 1,
+idle_writer = idle_writer - 1,
+cpu = true,
+free_core[art-1] = false</label>
+		</transition>
+		<transition id="id43">
+			<source ref="id34"/>
+			<target ref="id19"/>
+			<label kind="assignment" x="-714" y="-425">retry = 0</label>
+			<label kind="probability" x="-799" y="-425">prob_p[0]</label>
+		</transition>
+		<transition id="id44">
+			<source ref="id34"/>
+			<target ref="id17"/>
+			<label kind="assignment" x="-1054" y="-544">current_llm_proc = current_llm_proc -1,
+retry = (retry +1)</label>
+			<label kind="probability" x="-935" y="-484">prob_n[0] * (random(0.9))</label>
+			<nail x="-722" y="-561"/>
+		</transition>
+		<transition id="id45" controllable="false">
+			<source ref="id32"/>
+			<target ref="id34"/>
+		</transition>
+		<transition id="id46">
+			<source ref="id21"/>
+			<target ref="id32"/>
+			<label kind="guard" x="-442" y="-501">current_llm_proc &lt; max_llm_proc</label>
+			<label kind="assignment" x="-442" y="-476">current_llm_proc = current_llm_proc +1,
+llm = true</label>
+		</transition>
+		<transition id="id47">
+			<source ref="id31"/>
+			<target ref="id26"/>
+			<label kind="guard" x="-425" y="-255">idle_writer &lt; (art_tot - art_current)</label>
+			<label kind="synchronisation" x="-272" y="-306">end_writing_proc!</label>
+			<label kind="assignment" x="-365" y="-280">idle_writer = idle_writer + 1</label>
+			<nail x="-112" y="16"/>
+			<nail x="-110" y="-663"/>
+		</transition>
+		<transition id="id48">
+			<source ref="id30"/>
+			<target ref="id31"/>
+			<label kind="guard" x="-391" y="42">idle_pub[art-1] == true</label>
+			<label kind="synchronisation" x="-391" y="25">create_publish_proc!</label>
+			<label kind="assignment" x="-391" y="93">current_llm_proc = current_llm_proc - 1,
+llm = false,
+cpu = false,
+retry = 0,
+free_core[art-1] = false</label>
+		</transition>
+		<transition id="id49">
+			<source ref="id35"/>
+			<target ref="id30"/>
+			<label kind="assignment" x="-595" y="119">writer_init[art-1] = true</label>
+			<label kind="probability" x="-586" y="34">prob_p[5]</label>
+		</transition>
+		<transition id="id50">
+			<source ref="id35"/>
+			<target ref="id28"/>
+			<label kind="assignment" x="-858" y="102">retry = (retry +1)</label>
+			<label kind="probability" x="-892" y="76">prob_n[5] * (random(0.9))</label>
+		</transition>
+		<transition id="id51" controllable="false">
+			<source ref="id29"/>
+			<target ref="id35"/>
+		</transition>
+		<transition id="id52">
+			<source ref="id28"/>
+			<target ref="id29"/>
+		</transition>
+		<transition id="id53">
+			<source ref="id36"/>
+			<target ref="id28"/>
+			<label kind="assignment" x="-892" y="17">retry = 0</label>
+			<label kind="probability" x="-867" y="-8">prob_p[4]</label>
+		</transition>
+		<transition id="id54">
+			<source ref="id36"/>
+			<target ref="id25"/>
+			<label kind="assignment" x="-1062" y="17">retry=(retry+1)</label>
+			<label kind="probability" x="-1079" y="-8">prob_n[4]*(random(0.9))</label>
+		</transition>
+		<transition id="id55" controllable="false">
+			<source ref="id27"/>
+			<target ref="id36"/>
+		</transition>
+		<transition id="id56">
+			<source ref="id25"/>
+			<target ref="id27"/>
+		</transition>
+		<transition id="id57">
+			<source ref="id37"/>
+			<target ref="id25"/>
+			<label kind="assignment" x="-1088" y="-42">retry = 0</label>
+			<label kind="probability" x="-1173" y="-42">prob_p[3]</label>
+		</transition>
+		<transition id="id58">
+			<source ref="id37"/>
+			<target ref="id23"/>
+			<label kind="assignment" x="-1275" y="-110">retry = (retry + 1)</label>
+			<label kind="probability" x="-1241" y="-144">prob_n[3] * (random(0.9))</label>
+		</transition>
+		<transition id="id59" controllable="false">
+			<source ref="id24"/>
+			<target ref="id37"/>
+		</transition>
+		<transition id="id60">
+			<source ref="id23"/>
+			<target ref="id24"/>
+		</transition>
+		<transition id="id61">
+			<source ref="id38"/>
+			<target ref="id23"/>
+			<label kind="assignment" x="-994" y="-212">retry = 0</label>
+			<label kind="probability" x="-1088" y="-212">prob_p[2]</label>
+		</transition>
+		<transition id="id62">
+			<source ref="id38"/>
+			<target ref="id19"/>
+			<label kind="assignment" x="-1181" y="-340">retry = (retry + 1)</label>
+			<label kind="probability" x="-1215" y="-297">prob_n[2] * (random(0.9))</label>
+			<nail x="-1011" y="-382"/>
+		</transition>
+		<transition id="id63" controllable="false">
+			<source ref="id22"/>
+			<target ref="id38"/>
+		</transition>
+		<transition id="id64">
+			<source ref="id39"/>
+			<target ref="id19"/>
+			<label kind="assignment" x="-986" y="-340">retry = (retry + 1)</label>
+			<label kind="probability" x="-969" y="-374">prob_n[1] * (random(0.9))</label>
+		</transition>
+		<transition id="id65">
+			<source ref="id39"/>
+			<target ref="id22"/>
+			<label kind="assignment" x="-790" y="-289">retry = 0</label>
+			<label kind="probability" x="-875" y="-289">prob_p[1]</label>
+		</transition>
+		<transition id="id66" controllable="false">
+			<source ref="id20"/>
+			<target ref="id39"/>
+		</transition>
+		<transition id="id67">
+			<source ref="id19"/>
+			<target ref="id20"/>
+		</transition>
+		<transition id="id68">
+			<source ref="id18"/>
+			<target ref="id21"/>
+		</transition>
+		<transition id="id69">
+			<source ref="id17"/>
+			<target ref="id18"/>
+			<nail x="-569" y="-578"/>
+		</transition>
+	</template>
+	<template>
+		<name>publisher</name>
+		<parameter>int art, double prob_p, double prob_n</parameter>
+		<declaration>int number_of_different_socials = 3;
+int current_social = 0;
+int tot_art_published = 0;
+
+bool cpu = false;
+bool llm = false;
+
+int retry = 0;</declaration>
+		<location id="id70" x="-433" y="-348">
+			<name x="-451" y="-382">idle</name>
+			<label kind="exponentialrate" x="-408" y="-357">0.05</label>
+		</location>
+		<location id="id71" x="-434" y="-161">
+			<name x="-417" y="-169">format_img_social_x</name>
+			<label kind="exponentialrate" x="-459" y="-170">2</label>
+		</location>
+		<location id="id72" x="-433" y="34">
+			<name x="-407" y="26">create_description_social_x</name>
+			<label kind="exponentialrate" x="-476" y="8">0.5</label>
+		</location>
+		<location id="id73" x="-433" y="246">
+			<name x="-415" y="212">publish_social_x</name>
+			<label kind="exponentialrate" x="-476" y="246">0.5</label>
+		</location>
+		<location id="id74" x="-433" y="127">
+			<name x="-408" y="110">check_description_x</name>
+			<label kind="exponentialrate" x="-467" y="102">0.2</label>
+		</location>
+		<location id="id75" x="-433" y="-59">
+			<name x="-408" y="-76">insert_titles_img_x</name>
+			<label kind="exponentialrate" x="-459" y="-68">2</label>
+		</location>
+		<location id="id76" x="-433" y="399">
+			<name x="-416" y="373">publication_completed</name>
+			<urgent/>
+		</location>
+		<branchpoint id="id77" x="-518" y="127"/>
+		<init ref="id70"/>
+		<transition id="id78">
+			<source ref="id70"/>
+			<target ref="id70"/>
+			<nail x="-382" y="-382"/>
+			<nail x="-467" y="-382"/>
+		</transition>
+		<transition id="id79">
+			<source ref="id70"/>
+			<target ref="id71"/>
+			<label kind="guard" x="-425" y="-331">writer_init[art-1] == true</label>
+			<label kind="synchronisation" x="-646" y="-331">create_publish_proc?</label>
+			<label kind="assignment" x="-756" y="-280">current_social = current_social + 1,
+cpu = true,
+idle_pub[art-1] = false,
+writer_init[art-1] = false,
+free_core[art-1] = false</label>
+		</transition>
+		<transition id="id80">
+			<source ref="id76"/>
+			<target ref="id70"/>
+			<label kind="assignment" x="-824" y="289">current_cpu_proc = current_cpu_proc - 1,
+current_social = 0,
+cpu = false,
+idle_pub[art-1] = true,
+free_core[art-1] = true</label>
+			<nail x="-841" y="399"/>
+			<nail x="-850" y="-348"/>
+		</transition>
+		<transition id="id81">
+			<source ref="id73"/>
+			<target ref="id71"/>
+			<label kind="guard" x="-51" y="127">current_social &lt; number_of_different_socials</label>
+			<label kind="assignment" x="-51" y="169">current_social = current_social + 1</label>
+			<nail x="-391" y="246"/>
+			<nail x="-68" y="246"/>
+			<nail x="-68" y="-204"/>
+			<nail x="-391" y="-204"/>
+		</transition>
+		<transition id="id82">
+			<source ref="id73"/>
+			<target ref="id76"/>
+			<label kind="guard" x="-416" y="297">current_social == number_of_different_socials</label>
+			<label kind="assignment" x="-416" y="323">tot_art_published = tot_art_published + 1</label>
+		</transition>
+		<transition id="id83">
+			<source ref="id77"/>
+			<target ref="id73"/>
+			<label kind="assignment" x="-450" y="144">current_llm_proc = current_llm_proc - 1,
+llm = false,
+retry = 0</label>
+			<label kind="probability" x="-544" y="178">prob_p</label>
+		</transition>
+		<transition id="id84">
+			<source ref="id77"/>
+			<target ref="id72"/>
+			<label kind="assignment" x="-680" y="68">retry = (retry + 1)</label>
+			<label kind="probability" x="-637" y="42">prob_n * (random(0.9))</label>
+		</transition>
+		<transition id="id85" controllable="false">
+			<source ref="id74"/>
+			<target ref="id77"/>
+		</transition>
+		<transition id="id86">
+			<source ref="id72"/>
+			<target ref="id74"/>
+		</transition>
+		<transition id="id87">
+			<source ref="id75"/>
+			<target ref="id72"/>
+			<label kind="guard" x="-408" y="-42">current_llm_proc &lt; max_llm_proc</label>
+			<label kind="assignment" x="-408" y="-17">current_llm_proc = current_llm_proc +1,
+llm = true</label>
+		</transition>
+		<transition id="id88">
+			<source ref="id71"/>
+			<target ref="id75"/>
+		</transition>
+	</template>
+	<system>// Place template instantiations here.
+main = file_reader();
+
+
+
+writer1 = generator(1, prob_p, prob_n);
+writer2 = generator(2,prob_p, prob_n);
+
+
+publisher1 = publisher(1,prob_pp,prob_nn); // art, prob_p, prob_n
+publisher2 = publisher(2,prob_pp,prob_nn);
+
+
+test1 = test();
+
+// List one or more processes to be composed into a system.
+system  main, 
+        writer1, 
+        writer2, 
+        publisher1,
+        publisher2;
+
+</system>
+	<queries>
+		<query>
+			<formula>E&lt;&gt; (art_current &gt; art_tot)
+</formula>
+			<comment>NOT FEASIBLE TO COMPUTE HERE</comment>
+		</query>
+		<query>
+			<formula>Pr[&lt;=1000](&lt;&gt;(writer1.shutdown &amp;&amp; writer2.shutdown &amp;&amp; publisher1.idle &amp;&amp; publisher2.idle))</formula>
+			<comment/>
+			<result outcome="success" type="quantity" value="0.846194 ± 0.0457096 (95% CI)" timestamp="2025-09-15 16:02:18 +0200">
+				<details>0.846194 ± 0.0457096 (95% CI)</details>
+				<plot title="Probability Density Distribution" xaxis="run duration in time" yaxis="probability density">
+					<series title="density" type="b(16.920263)" color="0x0000ff" encoding="csv">242.84795389342577,9.307202367474408E-4
+259.76821722744023,0.001396080355121161
+276.6884805614547,0.003722880946989763
+293.60874389546916,0.005817001479671504
+310.5290072294837,0.010005242545034989
+327.44927056349815,0.008841842249100687
+344.3695338975126,0.005351641361297784
+361.2897972315271,0.006282361598045225
+378.21006056554154,0.0030248407694291823
+395.13032389955606,0.0020941205326817417
+412.0505872335705,0.001396080355121161
+428.970850567585,6.980401775605805E-4
+445.89111390159945,0.0
+462.8113772356139,4.653601183737204E-4
+479.73164056962844,2.326800591868602E-4
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,0.010005242545034987
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+				<plot title="Probability Density Confidence Intervals" xaxis="run duration in time" yaxis="probability density">
+					<series title="upper limit" type="b(16.920263)" color="0xa0a0ff" encoding="csv">242.84795389342577,0.039828108968724824
+259.76821722744023,0.05070352899838235
+276.6884805614547,0.10028133627952134
+293.60874389546916,0.14186187910593903
+310.5290072294837,0.22118070715585245
+327.44927056349815,0.19951535589007705
+344.3695338975126,0.1327715637492207
+361.2897972315271,0.15088337150421552
+378.21006056554154,0.08593113676747433
+395.13032389955606,0.06619510501284263
+412.0505872335705,0.05070352899838235
+428.970850567585,0.03412689124267283
+445.89111390159945,0.014418195244244389
+462.8113772356139,0.02815261196921848
+479.73164056962844,0.021739213417168543
+					</series>
+					<series title="lower limit" type="b(16.920263)" color="0x0000ff" encoding="csv">242.84795389342577,0.004307047995689516
+259.76821722744023,0.008717095966765419
+276.6884805614547,0.03643075523084819
+293.60874389546916,0.06471339967181572
+310.5290072294837,0.12530862138060914
+327.44927056349815,0.10809617026227115
+344.3695338975126,0.05826945105227145
+361.2897972315271,0.07122962488402775
+378.21006056554154,0.02752980094246286
+395.13032389955606,0.01632796163118003
+412.0505872335705,0.008717095966765419
+428.970850567585,0.0024423716085704723
+445.89111390159945,0.0
+462.8113772356139,9.550063643227492E-4
+479.73164056962844,9.967144185872371E-5
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,0.013071942368131894
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+				<plot title="Probability Distribution" xaxis="run duration in time" yaxis="probability">
+					<series title="probability" type="b(16.920263)" color="0x0000ff" encoding="csv">242.84795389342577,0.015748031496062992
+259.76821722744023,0.023622047244094488
+276.6884805614547,0.06299212598425197
+293.60874389546916,0.0984251968503937
+310.5290072294837,0.16929133858267717
+327.44927056349815,0.14960629921259844
+344.3695338975126,0.09055118110236221
+361.2897972315271,0.1062992125984252
+378.21006056554154,0.051181102362204724
+395.13032389955606,0.03543307086614173
+412.0505872335705,0.023622047244094488
+428.970850567585,0.011811023622047244
+445.89111390159945,0.0
+462.8113772356139,0.007874015748031496
+479.73164056962844,0.003937007874015748
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,0.16929133858267717
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+				<plot title="Probability Confidence Intervals" xaxis="run duration in time" yaxis="probability">
+					<series title="upper limit" type="b(16.920263)" color="0xa0a0ff" encoding="csv">242.84795389342577,0.039828108968724824
+259.76821722744023,0.05070352899838235
+276.6884805614547,0.10028133627952134
+293.60874389546916,0.14186187910593903
+310.5290072294837,0.22118070715585245
+327.44927056349815,0.19951535589007705
+344.3695338975126,0.1327715637492207
+361.2897972315271,0.15088337150421552
+378.21006056554154,0.08593113676747433
+395.13032389955606,0.06619510501284263
+412.0505872335705,0.05070352899838235
+428.970850567585,0.03412689124267283
+445.89111390159945,0.014418195244244389
+462.8113772356139,0.02815261196921848
+479.73164056962844,0.021739213417168543
+					</series>
+					<series title="lower limit" type="b(16.920263)" color="0x0000ff" encoding="csv">242.84795389342577,0.004307047995689516
+259.76821722744023,0.008717095966765419
+276.6884805614547,0.03643075523084819
+293.60874389546916,0.06471339967181572
+310.5290072294837,0.12530862138060914
+327.44927056349815,0.10809617026227115
+344.3695338975126,0.05826945105227145
+361.2897972315271,0.07122962488402775
+378.21006056554154,0.02752980094246286
+395.13032389955606,0.01632796163118003
+412.0505872335705,0.008717095966765419
+428.970850567585,0.0024423716085704723
+445.89111390159945,0.0
+462.8113772356139,9.550063643227492E-4
+479.73164056962844,9.967144185872371E-5
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,0.22118070715585245
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+				<plot title="Cumulative Probability Distribution" xaxis="run duration in time" yaxis="probability">
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">242.84795389342577,0.0
+259.76821722744023,0.015748031496062992
+276.6884805614547,0.03937007874015748
+293.60874389546916,0.10236220472440945
+310.5290072294837,0.20078740157480315
+327.44927056349815,0.3700787401574803
+344.3695338975126,0.5196850393700787
+361.2897972315271,0.610236220472441
+378.21006056554154,0.7165354330708661
+395.13032389955606,0.7677165354330708
+412.0505872335705,0.8031496062992126
+428.970850567585,0.8267716535433071
+445.89111390159945,0.8385826771653543
+462.8113772356139,0.8385826771653543
+479.73164056962844,0.8464566929133859
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,0.8503937007874016
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+				<plot title="Cumulative Probability Confidence Intervals" xaxis="run duration in time" yaxis="probability">
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">242.84795389342577,0.014418195244244389
+259.76821722744023,0.039828108968724824
+276.6884805614547,0.07120937341802792
+293.60874389546916,0.14638079411214344
+310.5290072294837,0.25539846529641297
+327.44927056349815,0.4326666588105729
+344.3695338975126,0.5825491413954609
+361.2897972315271,0.6705794437256951
+378.21006056554154,0.7711084734139355
+395.13032389955606,0.8182193398462555
+412.0505872335705,0.8502206443974691
+428.970850567585,0.8712207674463963
+445.89111390159945,0.8816053067136247
+462.8113772356139,0.8816053067136247
+479.73164056962844,0.8884810342866604
+					</series>
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">242.84795389342577,0.0
+259.76821722744023,0.004307047995689516
+276.6884805614547,0.01903826269520646
+293.60874389546916,0.06796295181028039
+310.5290072294837,0.15330689995535382
+327.44927056349815,0.3105617597820285
+344.3695338975126,0.4563562734385421
+361.2897972315271,0.5472884003123858
+378.21006056554154,0.6568294986305154
+395.13032389955606,0.7108493733098362
+412.0505872335705,0.748851616446528
+428.970850567585,0.7745135900477206
+445.89111390159945,0.7874572840727682
+462.8113772356139,0.7874572840727682
+479.73164056962844,0.7961324334159074
+					</series>
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">242.84795389342577,0.0
+259.76821722744023,0.015748031496062992
+276.6884805614547,0.03937007874015748
+293.60874389546916,0.10236220472440945
+310.5290072294837,0.20078740157480315
+327.44927056349815,0.3700787401574803
+344.3695338975126,0.5196850393700787
+361.2897972315271,0.610236220472441
+378.21006056554154,0.7165354330708661
+395.13032389955606,0.7677165354330708
+412.0505872335705,0.8031496062992126
+428.970850567585,0.8267716535433071
+445.89111390159945,0.8385826771653543
+462.8113772356139,0.8385826771653543
+479.73164056962844,0.8464566929133859
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,0.8503937007874016
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+				<plot title="Frequency Histogram" xaxis="run duration in time" yaxis="count">
+					<series title="count" type="b(16.920263)" color="0x0000ff" encoding="csv">242.84795389342577,4.0
+259.76821722744023,6.0
+276.6884805614547,16.0
+293.60874389546916,25.0
+310.5290072294837,43.0
+327.44927056349815,38.0
+344.3695338975126,23.0
+361.2897972315271,27.0
+378.21006056554154,13.0
+395.13032389955606,9.0
+412.0505872335705,6.0
+428.970850567585,3.0
+445.89111390159945,0.0
+462.8113772356139,2.0
+479.73164056962844,1.0
+					</series>
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">338.86721047949294,0.0
+338.86721047949294,43.0
+					</series>
+					<comment>Parameters: α=0.05, ε=0.05, bucket width=16.92, bucket count=15
+Runs: 254 in total, 216 (85.039%) displayed, 38 (14.961%) remaining
+Span of displayed sample: [242.85, 496.65]
+Mean estimate of displayed sample: 338.87 ± 5.6658 (95% CI)</comment>
+				</plot>
+			</result>
+		</query>
+		<query>
+			<formula>E&lt;&gt; (current_cpu_proc == max_cpu_proc &amp;&amp; idle_writer == 0)
+</formula>
+			<comment>se è verificata qualche processo non riduce correttamente current_cpu_proc</comment>
+			<result outcome="success" type="quality" timestamp="2025-07-27 00:40:28 +0200">
+			</result>
+		</query>
+		<query>
+			<formula>A[] not deadlock
+</formula>
+			<comment>After more than 10h still not finishing</comment>
+		</query>
+		<query>
+			<formula>A&lt;&gt;main.args_finished</formula>
+			<comment/>
+		</query>
+		<query>
+			<formula>E&lt;&gt; (main.waiting_for_process &amp;&amp; art_current &gt;= art_tot)
+</formula>
+			<comment>Se è verificata, allora esistono esecuzioni in cui il sistema ha finito gli articoli, ma main è bloccato
+
+</comment>
+		</query>
+		<query>
+			<formula>E&lt;&gt; writer1.retry &gt; 10</formula>
+			<comment/>
+			<result outcome="success" type="quality" timestamp="2025-09-02 01:42:39 +0200">
+			</result>
+		</query>
+		<query>
+			<formula>Pr[&lt;=500](&lt;&gt; main.args_finished)
+</formula>
+			<comment/>
+			<result outcome="success" type="interval" value="≤ 0.0499441 (95% CI)" timestamp="2025-09-02 02:10:36 +0200">
+				<details>≤ 0.0499441 (95% CI)</details>
+			</result>
+		</query>
+	</queries>
+</nta>
