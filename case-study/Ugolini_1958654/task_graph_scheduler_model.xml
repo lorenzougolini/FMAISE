@@ -345,7 +345,7 @@ system scheduler, p1, p2, p3, tracker;</system>
 		<query>
 			<formula>A&lt;&gt; (scheduler.Working imply (forall (i : id_p) !ready[i]))</formula>
 			<comment/>
-			<option key="--diagnostic" value="1"/>
+			<option key="--diagnostic" value="-1"/>
 			<result outcome="success" type="quality" timestamp="2025-09-19 18:40:54 +0200">
 				<option key="--diagnostic" value="1"/>
 			</result>
@@ -358,7 +358,7 @@ system scheduler, p1, p2, p3, tracker;</system>
 			<formula>Pr[&lt;=50](&lt;&gt; scheduler.END)</formula>
 			<comment/>
 			<option key="--epsilon" value="0.01"/>
-			<option key="--diagnostic" value="1"/>
+			<option key="--diagnostic" value="-1"/>
 			<result outcome="success" type="interval" value="≥ 0.990026 (95% CI)" timestamp="2025-09-19 18:50:21 +0200">
 				<option key="--epsilon" value="0.01"/>
 				<option key="--diagnostic" value="1"/>
@@ -663,90 +663,90 @@ Mean estimate of displayed sample: 18.048 ± 0.43877 (95% CI)</comment>
 			<formula>E[&lt;=50; 10](min: tracker.min_time)</formula>
 			<comment/>
 			<option key="--epsilon" value="0.01"/>
-			<option key="--diagnostic" value="1"/>
-			<result outcome="success" type="quantity" value="20.1255 ± 3.91612 (95% CI)" timestamp="2025-09-19 18:40:57 +0200">
+			<option key="--diagnostic" value="-1"/>
+			<result outcome="success" type="quantity" value="17.7623 ± 1.53834 (95% CI)" timestamp="2025-09-22 19:32:58 +0200">
 				<option key="--epsilon" value="0.01"/>
 				<option key="--diagnostic" value="1"/>
-				<details>20.1255 ± 3.91612 (95% CI)</details>
+				<details>17.7623 ± 1.53834 (95% CI)</details>
 				<plot title="Probability Density Distribution" xaxis="min: tracker.min_time" yaxis="probability density">
-					<series title="density" type="b(4.432718)" color="0x0000ff" encoding="csv">14.54547735117376,0.1353571428133591
-18.97819503070787,0.022559523802226516
-23.410912710241977,0.04511904760445303
-27.843630389776088,0.022559523802226516
+					<series title="density" type="b(1.831920)" color="0x0000ff" encoding="csv">13.941643761005253,0.05458753160440366
+15.773563927769723,0.16376259481321098
+17.605484094534194,0.21835012641761464
+19.437404261298667,0.10917506320880732
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">20.12551489753066,0.0
-20.12551489753066,0.1353571428133591
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.762251566620584,0.0
+17.762251566620584,0.21835012641761464
 					</series>
-					<comment>Parameters: α=0.05, ε=0.01, bucket width=4.4327, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.01, bucket width=1.8319, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [14.55, 32.28]
-Mean estimate of displayed sample: 20.13 ± 3.916 (95% CI)</comment>
+Span of displayed sample: [13.94, 21.27]
+Mean estimate of displayed sample: 17.76 ± 1.538 (95% CI)</comment>
 				</plot>
 				<plot title="Probability Distribution" xaxis="min: tracker.min_time" yaxis="probability">
-					<series title="probability" type="b(4.432718)" color="0x0000ff" encoding="csv">14.54547735117376,0.6
-18.97819503070787,0.1
-23.410912710241977,0.2
-27.843630389776088,0.1
+					<series title="probability" type="b(1.831920)" color="0x0000ff" encoding="csv">13.941643761005253,0.1
+15.773563927769723,0.3
+17.605484094534194,0.4
+19.437404261298667,0.2
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">20.12551489753066,0.0
-20.12551489753066,0.6
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.762251566620584,0.0
+17.762251566620584,0.4
 					</series>
-					<comment>Parameters: α=0.05, ε=0.01, bucket width=4.4327, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.01, bucket width=1.8319, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [14.55, 32.28]
-Mean estimate of displayed sample: 20.13 ± 3.916 (95% CI)</comment>
+Span of displayed sample: [13.94, 21.27]
+Mean estimate of displayed sample: 17.76 ± 1.538 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Distribution" xaxis="min: tracker.min_time" yaxis="probability">
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">14.54547735117376,0.0
-18.97819503070787,0.6
-23.410912710241977,0.7
-27.843630389776088,0.9
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">13.941643761005253,0.0
+15.773563927769723,0.1
+17.605484094534194,0.4
+19.437404261298667,0.8
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">20.12551489753066,0.0
-20.12551489753066,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.762251566620584,0.0
+17.762251566620584,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.01, bucket width=4.4327, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.01, bucket width=1.8319, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [14.55, 32.28]
-Mean estimate of displayed sample: 20.13 ± 3.916 (95% CI)</comment>
+Span of displayed sample: [13.94, 21.27]
+Mean estimate of displayed sample: 17.76 ± 1.538 (95% CI)</comment>
 				</plot>
 				<plot title="Cumulative Probability Confidence Intervals" xaxis="min: tracker.min_time" yaxis="probability">
-					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">14.54547735117376,0.30849710781876083
-18.97819503070787,0.8784477418801728
-23.410912710241977,0.9332604888222655
-27.843630389776088,0.9974714214555382
+					<series title="upper limit" type="k" color="0x0000dd" encoding="csv">13.941643761005253,0.30849710781876083
+15.773563927769723,0.44501611702819543
+17.605484094534194,0.7376219233930549
+19.437404261298667,0.9747892736731666
 					</series>
-					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">14.54547735117376,0.0
-18.97819503070787,0.26237807660694507
-23.410912710241977,0.3475471499400027
-27.843630389776088,0.5549838829718046
+					<series title="lower limit" type="k" color="0xdd0000" encoding="csv">13.941643761005253,0.0
+15.773563927769723,0.0025285785444617848
+17.605484094534194,0.12155225811982719
+19.437404261298667,0.44390453769235844
 					</series>
-					<series title="cumulative" type="l" color="0x000000" encoding="csv">14.54547735117376,0.0
-18.97819503070787,0.6
-23.410912710241977,0.7
-27.843630389776088,0.9
+					<series title="cumulative" type="l" color="0x000000" encoding="csv">13.941643761005253,0.0
+15.773563927769723,0.1
+17.605484094534194,0.4
+19.437404261298667,0.8
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">20.12551489753066,0.0
-20.12551489753066,1.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.762251566620584,0.0
+17.762251566620584,1.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.01, bucket width=4.4327, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.01, bucket width=1.8319, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [14.55, 32.28]
-Mean estimate of displayed sample: 20.13 ± 3.916 (95% CI)</comment>
+Span of displayed sample: [13.94, 21.27]
+Mean estimate of displayed sample: 17.76 ± 1.538 (95% CI)</comment>
 				</plot>
 				<plot title="Frequency Histogram" xaxis="min: tracker.min_time" yaxis="count">
-					<series title="count" type="b(4.432718)" color="0x0000ff" encoding="csv">14.54547735117376,6.0
-18.97819503070787,1.0
-23.410912710241977,2.0
-27.843630389776088,1.0
+					<series title="count" type="b(1.831920)" color="0x0000ff" encoding="csv">13.941643761005253,1.0
+15.773563927769723,3.0
+17.605484094534194,4.0
+19.437404261298667,2.0
 					</series>
-					<series title="average" type="pl" color="0x00dd00" encoding="csv">20.12551489753066,0.0
-20.12551489753066,6.0
+					<series title="average" type="pl" color="0x00dd00" encoding="csv">17.762251566620584,0.0
+17.762251566620584,4.0
 					</series>
-					<comment>Parameters: α=0.05, ε=0.01, bucket width=4.4327, bucket count=4
+					<comment>Parameters: α=0.05, ε=0.01, bucket width=1.8319, bucket count=4
 Runs: 10 in total, 10 (100%) displayed, 0 (0%) remaining
-Span of displayed sample: [14.55, 32.28]
-Mean estimate of displayed sample: 20.13 ± 3.916 (95% CI)</comment>
+Span of displayed sample: [13.94, 21.27]
+Mean estimate of displayed sample: 17.76 ± 1.538 (95% CI)</comment>
 				</plot>
 			</result>
 		</query>
